@@ -29,6 +29,7 @@ bakery/cafe) and safe trends only** (see [docs/decisions.md](docs/decisions.md))
 | | |
 |---|---|
 | **Brand profile** | Prefilled for the demo bakery: products, values, tone, audience, platforms, opening hours and topics to avoid. Editable and saved in the browser, with a one-click reset. |
+| **Appearance customization** | Choose background, panel, text-field, and button colors; select a font and text color; and add an optional logo. Save changes to apply them. Preferences stay in the current browser. |
 | **Safe trend list** | Trending YouTube videos pass a four-layer safety filter. Each remaining trend gets a **fit score (0–100)** with a one-line reason, a category badge, a link to the source video, and **engagement signals**: velocity (views per hour), engagement rate ((likes + comments) / views) and breakout ratio (views / channel subscribers). |
 | **Filtered out panel** | Every excluded trend is listed with the layer that caught it and why, so the filter is transparent. |
 | **Post ideas** | Pick a trend to get **3 original post concepts**: hook, caption, visual idea, hashtags, platform and posting window. Every field is editable. |
@@ -115,7 +116,7 @@ A trend must pass **all four layers**, in order. Only trends that pass layers 1�
 
 Next.js 16 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui, zod, Anthropic TypeScript SDK,
 YouTube Data API v3, Vitest, Playwright. No database: JSON files for trend data and caches,
-localStorage for the profile, calendar and metrics.
+localStorage for the profile, appearance preferences, calendar and metrics.
 
 ## Setup
 
@@ -164,12 +165,12 @@ they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:sa
 
 ## Test evidence
 
-- **192 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, metrics, the live-AI guard and scheduling warnings.
+- **198 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, metrics, the live-AI guard, scheduling warnings and appearance preferences.
 - **8 end-to-end tests** (Playwright), including the full **profile → trend → generate → save → calendar** flow, run with the AI key blanked and live AI explicitly disabled to prove the demo works from cached results.
 - **Live LLM runs:** the safety filter kept 12 of 38 trending videos and caught **both prompt-injection probes**. Fit scores ranged from 8 to 62.
 
 The latest local verification also passed lint and the production build. Details are in
-[docs/test-evidence/local-verification-2026-11-28.md](docs/test-evidence/local-verification-2026-11-28.md)
+[docs/test-evidence/ui-customization-2026-11-28.md](docs/test-evidence/ui-customization-2026-11-28.md)
 and the [test evidence index](docs/test-evidence/README.md).
 
 ## Known limitations
@@ -183,11 +184,11 @@ and the [test evidence index](docs/test-evidence/README.md).
   on the server for every Anthropic request. With it off, cached demo results still work; profiles
   without cached results show a clear message that live AI is disabled.
 - **One industry, one platform:** prompts and the demo profile are tuned for a bakery/cafe and YouTube trends.
-- **Browser-only storage:** the profile, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them.
+- **Browser-only storage:** the profile, appearance preferences, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them. Uploaded logos stay in the browser and are limited to PNG, JPEG or WebP images up to 1 MB.
 - **Metrics are owner-entered;** there's no connection to Instagram, TikTok or Facebook analytics.
 - **Edited profiles have no cached AI results.** They need live AI enabled and an Anthropic key to
   calculate fresh scores and ideas (about 10–30 seconds, with possible API cost).
-- **Theme follows the system setting** (light or dark); there's no manual toggle.
+- **Theme follows the system setting** (light or dark) by default. Users can customize button, background, panel, form-field and font colors, plus font family; the page adjusts text and panels for contrast unless the user picks a font color.
 
 ## Data sourcing disclaimer
 

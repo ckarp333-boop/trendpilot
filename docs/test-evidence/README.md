@@ -1,12 +1,13 @@
 # Test evidence
 
 The original Playwright and live-LLM evidence below is retained as historical baseline material.
-The current branch's latest unit test, lint and production build results are recorded in
-[local-verification-2026-11-28.md](local-verification-2026-11-28.md).
+The current branch's latest unit test, end-to-end test, lint and production build results are recorded in
+[ui-customization-2026-11-28.md](ui-customization-2026-11-28.md).
 
 | Evidence | What it shows | Result |
 |---|---|---|
-| [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Current branch: unit tests, lint and production build | **192 tests passed**; lint and build passed |
+| [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Current branch: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
+| [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Previous branch: live-AI guard and scheduling changes | **192 tests passed**; lint and build passed |
 | [unit-tests.txt](unit-tests.txt) | Historical full Vitest baseline (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |
 | [e2e-tests.txt](e2e-tests.txt) | Full Playwright output (`npx playwright test`) | **8 passed** |
 | [safety-filter-run.md](safety-filter-run.md) | Live LLM safety run over the 38-video snapshot (refreshed 2026-11-28), plus prompt-injection probes | 12 kept, 26 filtered out; **both injection probes marked UNSAFE** |
@@ -32,7 +33,7 @@ The current branch's latest unit test, lint and production build results are rec
 - Fetcher builds the right `videos.list` request, handles quota errors and timeouts without leaking the API key, and keeps working when one category fails.
 - The saved snapshot has unique IDs, YouTube source links and no @mentions of people.
 
-**Client logic** (`lib/client/*.test.ts`): dates and suggested posting day, hashtag cleanup, localStorage store (incl. corrupt data), metrics totals and engagement rate.
+**Client logic** (`lib/client/*.test.ts`): dates and suggested posting day, hashtag cleanup, localStorage store (incl. corrupt data), metrics totals and engagement rate, and appearance preference validation, migration and persistence.
 
 The new client regression tests also check mismatched weekdays, time-sensitive and product
 availability wording, and an evergreen caption. The generation regression test checks that the

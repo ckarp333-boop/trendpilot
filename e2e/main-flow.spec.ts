@@ -37,7 +37,8 @@ test("profile -> trend -> generate -> save -> calendar", async ({ page }) => {
   await trends.first().getByRole("link").first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(topTitle);
   await page.getByRole("button", { name: "Generate 3 post ideas" }).click();
-  const ideas = page.getByRole("list", { name: "Post ideas" }).getByRole("listitem");
+  // Count the three idea cards. Each card can contain a nested reminder list.
+  const ideas = page.getByRole("list", { name: "Post ideas" }).getByRole("article", { name: /^Post idea \d+$/ });
   await expect(ideas).toHaveCount(3);
 
   // 4. Edit the first concept inline and approve it for today.
