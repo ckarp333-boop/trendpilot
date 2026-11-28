@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { CalendarEntrySchema, normaliseHashtags } from "./calendar-store";
-import { addDays, elapsed, startOfWeek, suggestedDate, toISODate } from "./dates";
+import { addDays, elapsed, scheduleWarnings, startOfWeek, suggestedDate, toISODate } from "./dates";
 import { createLocalStore } from "./local-store";
 
 describe("dates", () => {
@@ -24,6 +24,29 @@ describe("dates", () => {
 
   it("adds days across month ends", () => {
     expect(toISODate(addDays(new Date(2026, 10, 30), 1))).toBe("2026-12-01");
+  });
+
+  it("warns when a selected date disagrees with the posting weekday", () => {
+    expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-28", "Come by this weekend!")).toEqual([
+      "The posting window names friday, but the selected date is saturday.",
+      "The caption uses time-sensitive wording. Check that it still matches the scheduled date.",
+    ]);
+  });
+
+  it("warns about product availability claims without blocking the calendar save", () => {
+    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Saturday buns are back; come early!")).toEqual([
+      "The caption makes a product availability claim. Confirm the item and quantity will be available then.",
+    ]);
+  });
+
+  it("warns when the caption refers to a different weekday than the selected date", () => {
+    expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-27", "Our Saturday cinnamon buns are back!")).toContain(
+      "The caption mentions saturday, but the selected date is friday. Check the timing.",
+    );
+  });
+
+  it("does not warn when the weekday matches and the caption is evergreen", () => {
+    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Settle in with a coffee and a cozy corner.")).toEqual([]);
   });
 
   it("formats elapsed time for speed-to-market", () => {

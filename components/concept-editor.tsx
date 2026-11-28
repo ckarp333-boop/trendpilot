@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { normaliseHashtags, SavedConceptSchema, useCalendar, type CalendarEntry } from "@/lib/client/calendar-store";
-import { suggestedDate } from "@/lib/client/dates";
+import { scheduleWarnings, suggestedDate } from "@/lib/client/dates";
 import type { Concept } from "@/lib/generate/schemas";
 
 type TrendRef = Pick<CalendarEntry, "trendId" | "trendTitle" | "trendUrl" | "categoryName" | "trendCapturedAt">;
@@ -38,6 +38,7 @@ export function ConceptEditor({
   const [saved, setSaved] = useState(false);
 
   const platformOptions = platforms.includes(platform) ? platforms : [platform, ...platforms];
+  const warnings = scheduleWarnings(postingWindow, date, caption);
 
   function save() {
     const parsed = SavedConceptSchema.safeParse({
@@ -159,6 +160,11 @@ export function ConceptEditor({
             onChange={(e) => edit(setPostingWindow)(e.target.value)}
           />
         </div>
+        {warnings.length > 0 && (
+          <ul aria-label="Scheduling reminders" className="space-y-1 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-foreground">
+            {warnings.map((warning) => <li key={warning}>{warning}</li>)}
+          </ul>
+        )}
       </div>
 
       <footer className="space-y-2 border-t px-5 py-4">

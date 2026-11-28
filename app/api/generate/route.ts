@@ -9,6 +9,7 @@ const BodySchema = z.object({
 });
 
 const STATUS: Record<LlmErrorKind, number> = {
+  disabled: 503,
   config: 503,
   timeout: 504,
   rate_limit: 429,

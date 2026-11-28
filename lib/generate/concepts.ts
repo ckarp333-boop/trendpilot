@@ -1,4 +1,4 @@
-import { LlmError, type StructuredCaller } from "../llm/client";
+import { isLiveAiAllowed, LlmError, type StructuredCaller } from "../llm/client";
 import { trendDataBlock, UNTRUSTED_TREND_RULE } from "../llm/untrusted";
 import type { BrandProfile } from "../profile/schema";
 import { safetyCacheKey } from "../safety/llm-check";
@@ -78,7 +78,10 @@ export async function generateConcepts(
   if (cache?.promptVersion === CONCEPT_PROMPT_VERSION && cache.entries[key]) {
     return { concepts: cache.entries[key].concepts.slice(0, 3), source: "cache" };
   }
-  if (!caller) throw new LlmError("config", "no cached concepts and no LLM configured");
+  if (!caller) {
+    if (!isLiveAiAllowed()) throw new LlmError("disabled", "live AI is disabled and no cached concept exists");
+    throw new LlmError("config", "no cached concepts and no LLM configured");
+  }
 
   const request = {
     schema: ConceptsResponseSchema,

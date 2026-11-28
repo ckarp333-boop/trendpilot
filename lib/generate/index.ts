@@ -1,5 +1,5 @@
 import "server-only";
-import { callStructured } from "../llm/client";
+import { callStructured, isLiveAiAllowed } from "../llm/client";
 import type { BrandProfile } from "../profile/schema";
 import { getSafeTrends, type KeptTrend, type SafeTrends } from "../safety";
 import { loadConceptCache, loadFitCache } from "./cache";
@@ -10,7 +10,7 @@ import type { FitScore } from "./schemas";
 export type { Concept, FitScore } from "./schemas";
 
 function liveCaller() {
-  return process.env.ANTHROPIC_API_KEY ? callStructured : undefined;
+  return isLiveAiAllowed() && process.env.ANTHROPIC_API_KEY ? callStructured : undefined;
 }
 
 /**

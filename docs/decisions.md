@@ -2,6 +2,15 @@
 
 Scope and design decisions, newest last.
 
+## 2026-11-27 — Paid AI and schedule checks
+
+- **Paid AI is opt-in:** all Anthropic calls pass through one server-side guard and require
+  `ALLOW_LIVE_AI=true` plus an API key. The default is false; cache hits remain available without
+  the flag. Cache-generation scripts use the same guard.
+- **Scheduling remains owner-controlled:** an idea's posting window initializes its suggested
+  calendar date. If the owner later selects a different weekday, or the caption makes time-sensitive
+  or product-availability claims, the editor shows a reminder and still lets the owner decide.
+
 ## 2026-11 — Scope reduction on instructor advice
 - **Decision:** Build a narrow proof of concept: one platform (YouTube), one industry (a local
   bakery/cafe, fictional "Rise & Grind Bakery", Calgary), and safe trends only.
@@ -53,8 +62,8 @@ Scope and design decisions, newest last.
   profile, so editing the profile never forces fresh LLM calls during the demo.
 - **Cached verdicts:** `npm run cache:safety` runs the LLM over the snapshot and saves verdicts to
   `data/cache/safety-checks.json` (keyed by video ID and a hash of its title/tags/category, plus a
-  prompt version). The app uses the cache first and only calls the LLM for uncached trends when an
-  API key is configured. LLM calls are allowed in DEMO_MODE; YouTube calls are not.
+  prompt version). The app uses the cache first. Uncached trends can reach the LLM only when both
+  `ALLOW_LIVE_AI=true` and an API key are configured. The live-AI flag is independent of DEMO_MODE.
 - **Prompt injection:** trend text goes only in the user message, inside one `<trend_data>` block,
   with `<`/`>` replaced so a title can't close the block. The system prompt says to treat it as data
   and to mark any trend containing instructions as unsafe. Verified live with two synthetic
@@ -102,8 +111,8 @@ Scope and design decisions, newest last.
   captured the post went out (input for the M5 metrics panel).
 - **Every trend shows its source link**, on the dashboard, the trend page, the Filtered out panel
   and each calendar post.
-- **Playwright runs with `ANTHROPIC_API_KEY` blanked**, which proves the graded flow works entirely
-  from cached results and makes the test free and deterministic.
+- **Playwright runs with `ANTHROPIC_API_KEY` blanked and `ALLOW_LIVE_AI=false`**, which proves the
+  graded flow works entirely from cached results and makes the test free and deterministic.
 
 ## 2026-11-25 — Value metrics and polish (M5)
 - **Five toggleable metrics:** speed to market (automatic: trend captured → marked posted), time

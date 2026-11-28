@@ -40,6 +40,37 @@ export function suggestedDate(postingWindow: string, today: Date = new Date()): 
   return toISODate(addDays(today, Math.min(...diffs)));
 }
 
+const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+/** Non-blocking checks for stale timing or product claims before a post is approved. */
+export function scheduleWarnings(postingWindow: string, scheduledDate: string, caption: string): string[] {
+  const warnings: string[] = [];
+  const date = fromISODate(scheduledDate);
+  if (!Number.isNaN(date.getTime())) {
+    const window = postingWindow.toLowerCase();
+    const windowDay = WEEKDAY_NAMES.findIndex((day) =>
+      new RegExp(`\\b(?:${day}|${day.slice(0, 3)})\\b`, "i").test(window),
+    );
+    if (windowDay >= 0 && date.getDay() !== windowDay) {
+      warnings.push(`The posting window names ${WEEKDAY_NAMES[windowDay]}, but the selected date is ${WEEKDAY_NAMES[date.getDay()]}.`);
+    }
+    const captionDay = WEEKDAY_NAMES.findIndex((day) =>
+      new RegExp(`\\b(?:${day}|${day.slice(0, 3)})\\b`, "i").test(caption),
+    );
+    if (captionDay >= 0 && date.getDay() !== captionDay) {
+      warnings.push(`The caption mentions ${WEEKDAY_NAMES[captionDay]}, but the selected date is ${WEEKDAY_NAMES[date.getDay()]}. Check the timing.`);
+    }
+  }
+
+  if (/\b(today|tomorrow|this morning|tonight|this weekend|this (?:sunday|monday|tuesday|wednesday|thursday|friday|saturday))\b/i.test(caption)) {
+    warnings.push("The caption uses time-sensitive wording. Check that it still matches the scheduled date.");
+  }
+  if (/\b(available|back|special|only|go fast|before (?:they|it's) gone|limited (?:batch|quantity))\b/i.test(caption)) {
+    warnings.push("The caption makes a product availability claim. Confirm the item and quantity will be available then.");
+  }
+  return warnings;
+}
+
 export function formatDay(d: Date): string {
   return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
 }

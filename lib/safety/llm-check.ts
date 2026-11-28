@@ -86,7 +86,7 @@ export function createSafetyChecker({ cache, caller, memo = new Map() }: Checker
       if (!caller) {
         return {
           safe: false,
-          reason: "Not yet reviewed by the AI safety check, so excluded to be safe",
+          reason: "Live AI isn't available and no cached safety verdict exists, so this trend was excluded to be safe",
           source: "fallback",
         };
       }

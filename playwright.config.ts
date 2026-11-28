@@ -17,7 +17,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    // Blank key: the app must run purely from cached AI results, so tests cost nothing.
-    env: { DEMO_MODE: "true", ANTHROPIC_API_KEY: "" },
+    // Explicitly disable paid AI: the app must run from cached results during tests.
+    env: { DEMO_MODE: "true", ANTHROPIC_API_KEY: "", ALLOW_LIVE_AI: "false" },
   },
 });

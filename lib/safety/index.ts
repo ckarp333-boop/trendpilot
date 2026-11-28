@@ -1,5 +1,5 @@
 import "server-only";
-import { callStructured } from "../llm/client";
+import { callStructured, isLiveAiAllowed } from "../llm/client";
 import { DEMO_PROFILE } from "../profile/schema";
 import { getTrendItems, type TrendSource } from "../youtube";
 import { loadSafetyCache } from "./cache";
@@ -21,8 +21,8 @@ export interface SafeTrends extends FilterResult {
 
 /**
  * Trends that passed all safety layers, plus the ones filtered out and why.
- * Uses cached LLM verdicts first; calls the LLM for uncached trends only when an
- * ANTHROPIC_API_KEY is configured (LLM calls are allowed even in DEMO_MODE).
+ * Uses cached LLM verdicts first; calls the LLM for uncached trends only when both
+ * ALLOW_LIVE_AI=true and ANTHROPIC_API_KEY are configured.
  */
 export async function getSafeTrends(
   topicsToAvoid: readonly string[] = DEMO_PROFILE.topicsToAvoid,
@@ -30,7 +30,7 @@ export async function getSafeTrends(
   const source = await getTrendItems();
   const checker = createSafetyChecker({
     cache: loadSafetyCache(),
-    caller: process.env.ANTHROPIC_API_KEY ? callStructured : undefined,
+    caller: isLiveAiAllowed() && process.env.ANTHROPIC_API_KEY ? callStructured : undefined,
     memo: liveVerdicts,
   });
   if (liveVerdicts.size > MAX_LIVE_VERDICTS) liveVerdicts.clear();

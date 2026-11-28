@@ -1,10 +1,13 @@
 # Test evidence
 
-Results captured on 2026-11-25 (Windows 11, Node 26, Chromium via Playwright).
+The original Playwright and live-LLM evidence below is retained as historical baseline material.
+The current branch's latest unit test, lint and production build results are recorded in
+[local-verification-2026-11-28.md](local-verification-2026-11-28.md).
 
 | Evidence | What it shows | Result |
 |---|---|---|
-| [unit-tests.txt](unit-tests.txt) | Full Vitest output (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |
+| [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Current branch: unit tests, lint and production build | **192 tests passed**; lint and build passed |
+| [unit-tests.txt](unit-tests.txt) | Historical full Vitest baseline (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |
 | [e2e-tests.txt](e2e-tests.txt) | Full Playwright output (`npx playwright test`) | **8 passed** |
 | [safety-filter-run.md](safety-filter-run.md) | Live LLM safety run over the 38-video snapshot (refreshed 2026-11-28), plus prompt-injection probes | 12 kept, 26 filtered out; **both injection probes marked UNSAFE** |
 | [generate-run.md](generate-run.md) | Live fit scoring and concept generation for the demo bakery | Scores 8–62; 12 concept sets, all passed validation and the originality check |
@@ -31,7 +34,13 @@ Results captured on 2026-11-25 (Windows 11, Node 26, Chromium via Playwright).
 
 **Client logic** (`lib/client/*.test.ts`): dates and suggested posting day, hashtag cleanup, localStorage store (incl. corrupt data), metrics totals and engagement rate.
 
-**End to end** (`e2e/*.spec.ts`), run against a production build with `ANTHROPIC_API_KEY` blanked, so only cached AI results are used
+The new client regression tests also check mismatched weekdays, time-sensitive and product
+availability wording, and an evergreen caption. The generation regression test checks that the
+cached Saturday cinnamon-bun idea has a Saturday posting window. `lib/llm/client.test.ts` checks
+that the flag parser honors the explicit true value, and that the call boundary rejects a
+request before the SDK can contact Anthropic when the flag is off.
+
+**End to end** (`e2e/*.spec.ts`), run against a production build with `ANTHROPIC_API_KEY` blanked and `ALLOW_LIVE_AI=false`, so only cached AI results are used
 - **Main flow:** profile → trend → generate → edit → approve & save → calendar → mark posted → delete.
 - A filtered-out trend can't be used to generate posts.
 - Metrics: totals, owner-entered values, toggles, persistence across reloads; empty state.
@@ -43,6 +52,6 @@ Results captured on 2026-11-25 (Windows 11, Node 26, Chromium via Playwright).
 npm test               # unit tests
 npx playwright install chromium   # first time only
 npm run test:e2e       # end-to-end (builds and starts the app on port 3100)
-npm run cache:safety   # live LLM safety run (needs ANTHROPIC_API_KEY; ~$0.20)
-npm run cache:generate # live fit scores + concepts (needs ANTHROPIC_API_KEY; ~$0.25)
+ALLOW_LIVE_AI=true npm run cache:safety   # paid LLM safety run (needs ANTHROPIC_API_KEY)
+ALLOW_LIVE_AI=true npm run cache:generate # paid fit/concept generation (needs ANTHROPIC_API_KEY)
 ```
