@@ -129,13 +129,16 @@ cp .env.example .env.local      # Windows PowerShell: Copy-Item .env.example .en
 npm run dev                     # open http://localhost:3000
 ```
 
-With `DEMO_MODE=true` (the default) the app runs entirely from the saved snapshot and cached AI
-results. **The demo profile needs no API keys at all.** To edit the profile and get fresh AI
-scores and ideas, add `ANTHROPIC_API_KEY` to `.env.local`.
+With `DEMO_MODE=true` (the default) the app reads the saved snapshot and cached AI results.
+**The demo profile works without API keys, and live AI is disabled by default.** Fresh AI scores,
+safety checks and ideas can make paid Anthropic requests only when both `ANTHROPIC_API_KEY` and
+`ALLOW_LIVE_AI=true` are set in the server environment. Leave the flag false for presentations,
+tests and ordinary demo use. Cached results continue to work while live AI is disabled.
 
 | Variable | Needed for |
 |---|---|
 | `ANTHROPIC_API_KEY` | Live AI for an edited profile, and the `cache:*` scripts ([console.anthropic.com](https://console.anthropic.com)) |
+| `ALLOW_LIVE_AI` | Must be exactly `true` to allow any Anthropic request; defaults to `false`. Server-side only. |
 | `YOUTUBE_API_KEY` | `DEMO_MODE=false` and `npm run fetch:youtube` ([Google Cloud Console](https://console.cloud.google.com), a "Public data" API key) |
 | `DEMO_MODE` | `true` = saved snapshot, no YouTube calls (default) |
 | `ANTHROPIC_MODEL` | Model ID, default `claude-sonnet-5-5` |
@@ -152,18 +155,22 @@ scores and ideas, add `ANTHROPIC_API_KEY` to `.env.local`.
 | `npm run screenshots` | Regenerate the README screenshots |
 | `npm run fetch:youtube` | Refresh the YouTube snapshot (needs `YOUTUBE_API_KEY`) |
 | `npm run refresh:stats` | Refresh only the counts (views, likes, comments, subscribers) for the videos already in the snapshot. Titles stay the same, so cached AI results stay valid (2 quota units) |
-| `npm run cache:safety` | Re-run the AI safety check on the snapshot and save verdicts (needs `ANTHROPIC_API_KEY`) |
-| `npm run cache:generate` | Re-generate demo fit scores and post ideas (needs `ANTHROPIC_API_KEY`) |
+| `npm run cache:safety` | Re-run the AI safety check on the snapshot and save verdicts (paid; needs the key and `ALLOW_LIVE_AI=true`) |
+| `npm run cache:generate` | Re-generate demo fit scores and post ideas (paid; needs the key and `ALLOW_LIVE_AI=true`) |
 
-After refreshing the snapshot, run `cache:safety` and then `cache:generate` so the demo works offline.
+The cache scripts make paid AI calls. Set `ALLOW_LIVE_AI=true` intentionally before running them;
+they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:safety` and then
+`cache:generate` so the demo works offline. Set the flag back to `false` afterward.
 
 ## Test evidence
 
-- **177 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, metrics.
-- **8 end-to-end tests** (Playwright), including the full **profile → trend → generate → save → calendar** flow, run with the AI key blanked to prove the demo works from cached results.
+- **192 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, metrics, the live-AI guard and scheduling warnings.
+- **8 end-to-end tests** (Playwright), including the full **profile → trend → generate → save → calendar** flow, run with the AI key blanked and live AI explicitly disabled to prove the demo works from cached results.
 - **Live LLM runs:** the safety filter kept 12 of 38 trending videos and caught **both prompt-injection probes**. Fit scores ranged from 8 to 62.
 
-Full output and details are in [docs/test-evidence/](docs/test-evidence/README.md).
+The latest local verification also passed lint and the production build. Details are in
+[docs/test-evidence/local-verification-2026-11-28.md](docs/test-evidence/local-verification-2026-11-28.md)
+and the [test evidence index](docs/test-evidence/README.md).
 
 ## Known limitations
 
@@ -172,10 +179,14 @@ Full output and details are in [docs/test-evidence/](docs/test-evidence/README.m
 - **The safety filter is deliberately cautious.** Keywords can't read context (for example "Attacking the weekend" is blocked), and the AI rejects vague titles. Only 12 of 38 trends survive. It can still make mistakes, which is why every post needs human approval.
 - **Engagement signals are rough guides.** They are simple maths on public counts, shown next to the fit score but not used in the ranking. The highlight thresholds (100K views/hr, 4% engagement, 10× reach) are rules of thumb, not benchmarks. YouTube rounds subscriber counts, and some creators hide likes.
 - **Fit scores and ideas are AI-generated** and can be generic or miss local nuance. They're starting points, not finished posts.
+- **Live AI is opt-in and may incur charges.** `ALLOW_LIVE_AI` defaults to `false` and is checked
+  on the server for every Anthropic request. With it off, cached demo results still work; profiles
+  without cached results show a clear message that live AI is disabled.
 - **One industry, one platform:** prompts and the demo profile are tuned for a bakery/cafe and YouTube trends.
 - **Browser-only storage:** the profile, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them.
 - **Metrics are owner-entered;** there's no connection to Instagram, TikTok or Facebook analytics.
-- **An edited profile means live AI calls** (about 10–30 seconds, and API cost). Only the demo profile has cached results.
+- **Edited profiles have no cached AI results.** They need live AI enabled and an Anthropic key to
+  calculate fresh scores and ideas (about 10–30 seconds, with possible API cost).
 - **Theme follows the system setting** (light or dark); there's no manual toggle.
 
 ## Data sourcing disclaimer
@@ -193,14 +204,16 @@ Full output and details are in [docs/test-evidence/](docs/test-evidence/README.m
 
 ## Team contribution statement
 
-*Each team member: replace the placeholder with a sentence or two on what you did.*
+The project combined foundational software development, collaborative testing and iteration, and
+product communication. The roles below reflect the work performed; testing, demo production and
+documentation included shared contributions.
 
-| Team member | Contributions |
-|---|---|
-| Christopher Henry | _To be completed by Christopher_ |
-| Conor Karperien | _To be completed by Conor_ |
-| Eric Pryor | _To be completed by Eric_ |
-| Jett Tuchscherer | _To be completed by Jett_ |
+| Team member | Project role | Contributions |
+|---|---|---|
+| Christopher Henry | Software Development & QA | Tested and refined the foundational application with Conor and Jett. Then partnered with Conor to correct issues, iterate on the application, improve it, and test the final product. |
+| Conor Karperien | Foundational Software Developer | Built the foundational code. Tested and refined it with Christopher and Jett, then partnered with Christopher on corrections, iteration, improvements, and final testing. |
+| Eric Pryor | Product Demo & Communications | Partnered with Jett to produce the product demo video, LinkedIn write-up, and project documentation. |
+| Jett Tuchscherer | QA Testing & Product Communications | Tested and refined the application with Conor and Christopher. Partnered with Eric to produce the product demo video, LinkedIn write-up, and project documentation. |
 
 ## Licence
 

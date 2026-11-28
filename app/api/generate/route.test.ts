@@ -49,6 +49,7 @@ describe("POST /api/generate", () => {
   });
 
   it.each([
+    ["disabled", 503, /Live AI is disabled/],
     ["timeout", 504, /took too long/],
     ["invalid_output", 502, /couldn't read/],
     ["rate_limit", 429, /busy/],

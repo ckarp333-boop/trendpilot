@@ -1,4 +1,4 @@
-import { LlmError, type StructuredCaller } from "../llm/client";
+import { isLiveAiAllowed, LlmError, type StructuredCaller } from "../llm/client";
 import { shortHash, trendDataBlock, UNTRUSTED_TREND_RULE } from "../llm/untrusted";
 import type { BrandProfile } from "../profile/schema";
 import { safetyCacheKey } from "../safety/llm-check";
@@ -66,7 +66,10 @@ export async function scoreTrends(
     return { scores: toMap(cache.entries[key].scores), source: "cache" };
   }
   if (!caller) {
-    return { scores: new Map(), source: "none", error: "Fit scores aren't available offline for this profile." };
+    const error = !isLiveAiAllowed()
+      ? "Live AI is disabled for this demo. Use the cached demo profile, or enable ALLOW_LIVE_AI on the server for fresh scores."
+      : "Fit scores aren't available offline for this profile. Add an Anthropic API key to calculate them.";
+    return { scores: new Map(), source: "none", error };
   }
 
   try {

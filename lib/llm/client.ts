@@ -9,9 +9,16 @@ export function getModel(): string {
   return process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 }
 
-export type LlmErrorKind = "config" | "timeout" | "rate_limit" | "refusal" | "invalid_output" | "api";
+/** Live AI must be explicitly enabled in the server environment; all other values are off. */
+export function isLiveAiAllowed(): boolean {
+  return process.env.ALLOW_LIVE_AI === "true";
+}
+
+export type LlmErrorKind = "disabled" | "config" | "timeout" | "rate_limit" | "refusal" | "invalid_output" | "api";
 
 const USER_MESSAGES: Record<LlmErrorKind, string> = {
+  disabled:
+    "Live AI is disabled for this demo. Use the cached demo profile, or enable ALLOW_LIVE_AI on the server to use a paid AI call.",
   config: "The AI service isn't set up yet. Ask the team to add an Anthropic API key.",
   timeout: "The AI took too long to respond. Please try again.",
   rate_limit: "The AI service is busy right now. Please wait a moment and try again.",
@@ -59,6 +66,10 @@ function getClient(): Anthropic {
  * Throws LlmError on any failure.
  */
 export const callStructured: StructuredCaller = async (req) => {
+  if (!isLiveAiAllowed()) {
+    throw new LlmError("disabled", "ALLOW_LIVE_AI is not true");
+  }
+
   try {
     const res = await getClient().beta.messages.parse(
       {

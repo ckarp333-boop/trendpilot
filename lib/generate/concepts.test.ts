@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { loadConceptCache } from "./cache";
 import { LlmError, type StructuredCaller } from "../llm/client";
 import { DEMO_PROFILE } from "../profile/schema";
 import { trend } from "../safety/test-helpers";
@@ -151,8 +152,16 @@ describe("generateConcepts", () => {
     );
   });
 
-  it("throws a config error when there is no cache entry and no LLM", async () => {
+  it("explains live AI is disabled when there is no cache entry or caller", async () => {
     const err = await generateConcepts(item, DEMO_PROFILE, {}).catch((e) => e);
-    expect(err).toMatchObject({ kind: "config" });
+    expect(err).toMatchObject({ kind: "disabled" });
+    expect(err.userMessage).toMatch(/Live AI is disabled/);
+  });
+
+  it("keeps the cached Saturday cinnamon-bun concept scheduled for Saturday", () => {
+    const cinnamonBun = Object.values(loadConceptCache().entries)
+      .flatMap((entry) => entry.concepts)
+      .find((c) => c.caption.includes("Saturday cinnamon buns are back"));
+    expect(cinnamonBun?.postingWindow).toMatch(/^Saturday\b/);
   });
 });
