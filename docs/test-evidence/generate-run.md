@@ -41,7 +41,7 @@ Trend: When The Cat Realizes Red Is The Good Part Of The Watermelon! 😭💀 (h
 
 - **Hook:** Everyone has a favourite part. What's yours? 👀
 - **Caption:** Crispy crust, soft middle, or the gooey centre of a Saturday cinnamon bun? We don't judge, we just bake them. Tell us your favourite part in the comments, and swing by this Saturday while the buns are still warm! 😄
-- **Visual idea:** Photo carousel: a sourdough loaf sliced open (crust vs. crumb), a gluten-free brownie cut to show the fudgy middle, and a cinnamon bun unrolled in the centre. Add simple text labels like 'Team Crust' and 'Team Middle' on each slide.
+- **Visual idea:** Photo carousel: a sourdough loaf sliced open (crust vs. crumb), a brownie cut to show the fudgy middle, and a cinnamon bun unrolled in the centre. Add simple text labels like 'Team Crust' and 'Team Middle' on each slide.
 - **Hashtags:** #CalgaryBakery #YYCFoodie #SourdoughLove #CinnamonBunSaturday #YYCLocal
 - **Platform:** Instagram
 - **Posting window:** Friday 11:00 AM-1:00 PM

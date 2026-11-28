@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CalendarEntry } from "./calendar-store";
-import { computeTotals, formatHours, MetricsStateSchema, parseCount, speedHours } from "./metrics";
+import { computeTotals, formatHours, isValidCountInput, MetricsStateSchema, parseCount, speedHours } from "./metrics";
 
 function entry(id: string, postedAfterHours?: number): CalendarEntry {
   const captured = "2026-11-25T10:00:00.000Z";
@@ -27,11 +27,19 @@ describe("parseCount", () => {
     ["  ", undefined],
     ["42", 42],
     ["1,250", 1250],
-    ["3.6", 4],
+    ["3.6", undefined],
     ["-5", undefined],
+    ["1000000001", undefined],
     ["abc", undefined],
   ])("parses %j as %j", (input, expected) => {
     expect(parseCount(input)).toBe(expected);
+  });
+
+  it("accepts only whole numbers within the supported range", () => {
+    expect(isValidCountInput("" )).toBe(true);
+    expect(isValidCountInput("2.7")).toBe(false);
+    expect(isValidCountInput("-5")).toBe(false);
+    expect(isValidCountInput("999999999999")).toBe(false);
   });
 });
 

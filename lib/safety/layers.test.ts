@@ -70,7 +70,7 @@ describe("layer 3: profile topics to avoid", () => {
     const keywords = topicKeywords(["Tragedies, accidents and violence", "Gambling and betting"]).map(
       (k) => k.keyword,
     );
-    expect(keywords).toEqual(["tragedy", "accident", "violence", "gambling", "betting"]);
+    expect(keywords).toEqual(["tragedy", "accident", "violence", "gambling", "gambl", "betting", "bet"]);
   });
 
   it("keeps multi-word phrases and remembers the original topic", () => {

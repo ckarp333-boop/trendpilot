@@ -28,6 +28,6 @@ describe("live AI guard", () => {
         system: "test",
         user: "test",
       }),
-    ).rejects.toMatchObject({ kind: "disabled", userMessage: expect.stringMatching(/Live AI is disabled/) });
+    ).rejects.toMatchObject({ kind: "disabled", userMessage: expect.stringMatching(/Fresh AI results aren't available/) });
   });
 });

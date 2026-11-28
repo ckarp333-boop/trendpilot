@@ -10,8 +10,13 @@ const BodySchema = z.object({ profile: BrandProfileSchema.optional() });
  * Safe trends ranked by fit for the profile, plus the trends filtered out and why.
  */
 export async function POST(request: Request) {
-  const raw = await request.json().catch(() => ({}));
-  const body = BodySchema.safeParse(raw ?? {});
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+  const body = BodySchema.safeParse(raw);
   if (!body.success) {
     return Response.json(
       { error: "Your saved profile couldn't be read. Open Profile and save it again, or reset it." },

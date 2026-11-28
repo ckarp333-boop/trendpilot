@@ -67,8 +67,8 @@ export async function scoreTrends(
   }
   if (!caller) {
     const error = !isLiveAiAllowed()
-      ? "Live AI is disabled for this demo. Use the cached demo profile, or enable ALLOW_LIVE_AI on the server for fresh scores."
-      : "Fit scores aren't available offline for this profile. Add an Anthropic API key to calculate them.";
+      ? "Fresh fit scores aren't available for this profile in the demo. The Rise & Grind demo profile has saved scores."
+      : "Fit scores aren't available offline for this profile. Contact the team for help.";
     return { scores: new Map(), source: "none", error };
   }
 

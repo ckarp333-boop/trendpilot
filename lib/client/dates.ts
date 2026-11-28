@@ -47,6 +47,9 @@ export function scheduleWarnings(postingWindow: string, scheduledDate: string, c
   const warnings: string[] = [];
   const date = fromISODate(scheduledDate);
   if (!Number.isNaN(date.getTime())) {
+    if (scheduledDate < toISODate(new Date())) {
+      warnings.push("The selected date is in the past. Confirm this is intentional before saving.");
+    }
     const window = postingWindow.toLowerCase();
     const windowDay = WEEKDAY_NAMES.findIndex((day) =>
       new RegExp(`\\b(?:${day}|${day.slice(0, 3)})\\b`, "i").test(window),
@@ -68,11 +71,20 @@ export function scheduleWarnings(postingWindow: string, scheduledDate: string, c
   if (/\b(available|back|special|only|go fast|before (?:they|it's) gone|limited (?:batch|quantity))\b/i.test(caption)) {
     warnings.push("The caption makes a product availability claim. Confirm the item and quantity will be available then.");
   }
+  if (/\b(?:gluten[- ]?free|dairy[- ]?free|nut[- ]?free|allergen[- ]?free|celiac)\b/i.test(caption)) {
+    warnings.push("The caption makes an allergen-safety claim. Verify ingredients and cross-contact controls with the business before posting.");
+  }
   return warnings;
 }
 
 export function formatDay(d: Date): string {
-  return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });
+  const currentYear = new Date().getFullYear();
+  return d.toLocaleDateString("en-CA", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    ...(d.getFullYear() === currentYear ? {} : { year: "numeric" }),
+  });
 }
 
 export function formatDateTime(iso: string): string {

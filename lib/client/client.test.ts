@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { CalendarEntrySchema, normaliseHashtags } from "./calendar-store";
-import { addDays, elapsed, scheduleWarnings, startOfWeek, suggestedDate, toISODate } from "./dates";
+import { addDays, elapsed, formatDay, scheduleWarnings, startOfWeek, suggestedDate, toISODate } from "./dates";
 import { createLocalStore } from "./local-store";
 
 describe("dates", () => {
@@ -39,6 +39,18 @@ describe("dates", () => {
     ]);
   });
 
+  it("warns when the selected schedule date is in the past", () => {
+    expect(scheduleWarnings("Friday", "2020-01-01", "An evergreen bakery caption.")).toContain(
+      "The selected date is in the past. Confirm this is intentional before saving.",
+    );
+  });
+
+  it("warns the owner to verify allergen and cross-contact claims", () => {
+    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Our gluten-free brownies are back!")).toContain(
+      "The caption makes an allergen-safety claim. Verify ingredients and cross-contact controls with the business before posting.",
+    );
+  });
+
   it("warns when the caption refers to a different weekday than the selected date", () => {
     expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-27", "Our Saturday cinnamon buns are back!")).toContain(
       "The caption mentions saturday, but the selected date is friday. Check the timing.",
@@ -53,6 +65,10 @@ describe("dates", () => {
     expect(elapsed("2026-11-25T10:00:00Z", "2026-11-26T04:00:00Z")).toBe("18 h");
     expect(elapsed("2026-11-25T10:00:00Z", "2026-11-27T14:00:00Z")).toBe("2 d 4 h");
     expect(elapsed("2026-11-26T10:00:00Z", "2026-11-25T10:00:00Z")).toBe("0 h");
+  });
+
+  it("includes the year in dates outside the current year", () => {
+    expect(formatDay(new Date(2020, 0, 1))).toContain("2020");
   });
 });
 

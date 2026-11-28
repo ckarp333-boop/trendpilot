@@ -4,16 +4,17 @@ import { suggestedDate } from "./dates";
 import { createLocalStore } from "./local-store";
 import { MAX_COUNT, MetricsStateSchema, parseCount } from "./metrics";
 
-describe("metrics: oversized values can't wipe saved metrics", () => {
-  it("parseCount clamps to MAX_COUNT", () => {
-    expect(parseCount("2500000000")).toBe(MAX_COUNT);
-    expect(parseCount("1e12")).toBe(MAX_COUNT);
+describe("metrics: oversized values are rejected instead of clamped", () => {
+  it("accepts the maximum and rejects larger or exponential input", () => {
+    expect(parseCount("2500000000")).toBeUndefined();
+    expect(parseCount("1e12")).toBeUndefined();
     expect(parseCount("1,000,000,000")).toBe(MAX_COUNT);
   });
 
-  it("a clamped value is valid in the saved state", () => {
+  it("does not store an oversized value", () => {
     const state = { enabled: {}, values: { a: { impressions: parseCount("9999999999") } } };
     expect(MetricsStateSchema.safeParse(state).success).toBe(true);
+    expect(MetricsStateSchema.parse(state).values.a).toEqual({});
   });
 
   it("one bad saved entry drops only that post's values, not everything", () => {

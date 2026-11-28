@@ -12,7 +12,7 @@ export const METRICS = [
 
 export type MetricKey = (typeof METRICS)[number]["key"];
 
-/** Largest count the owner can enter. parseCount clamps to it, so stored state always validates. */
+/** Largest count the owner can enter. */
 export const MAX_COUNT = 1_000_000_000;
 
 const count = z.int().min(0).max(MAX_COUNT);
@@ -44,8 +44,13 @@ export function parseCount(input: string): number | undefined {
   const t = input.trim().replace(/,/g, "");
   if (t === "") return undefined;
   const n = Number(t);
-  if (!Number.isFinite(n) || n < 0) return undefined;
-  return Math.min(Math.round(n), MAX_COUNT);
+  if (!Number.isSafeInteger(n) || n < 0 || n > MAX_COUNT) return undefined;
+  return n;
+}
+
+export function isValidCountInput(input: string): boolean {
+  const t = input.trim().replace(/,/g, "");
+  return t === "" || parseCount(t) !== undefined;
 }
 
 export function speedHours(entry: CalendarEntry): number | null {
