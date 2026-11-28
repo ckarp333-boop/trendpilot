@@ -26,7 +26,7 @@ export function ConceptEditor({
   trend: TrendRef;
 }) {
   const uid = useId();
-  const { add } = useCalendar();
+  const { add, entries } = useCalendar();
   const [hook, setHook] = useState(initial.hook);
   const [caption, setCaption] = useState(initial.caption);
   const [visualIdea, setVisualIdea] = useState(initial.visualIdea);
@@ -38,7 +38,12 @@ export function ConceptEditor({
   const [saved, setSaved] = useState(false);
 
   const platformOptions = platforms.includes(platform) ? platforms : [platform, ...platforms];
-  const warnings = scheduleWarnings(postingWindow, date, caption);
+  const warnings = [
+    ...scheduleWarnings(postingWindow, date, caption),
+    ...(entries.some((entry) => entry.trendId === trend.trendId && entry.scheduledDate === date)
+      ? ["A post for this trend is already scheduled on this date. Check for an accidental duplicate."]
+      : []),
+  ];
 
   function save() {
     const parsed = SavedConceptSchema.safeParse({
@@ -161,7 +166,7 @@ export function ConceptEditor({
           />
         </div>
         {warnings.length > 0 && (
-          <ul aria-label="Scheduling reminders" className="space-y-1 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-foreground">
+          <ul aria-label="Review reminders" className="space-y-1 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-foreground">
             {warnings.map((warning) => <li key={warning}>{warning}</li>)}
           </ul>
         )}

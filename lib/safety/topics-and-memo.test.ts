@@ -23,6 +23,13 @@ describe("topics to avoid: words that end in s but aren't plurals", () => {
   it("still singularises real plurals", () => {
     expect(topicKeywords(["Accidents", "Celebrities"]).map((k) => k.keyword)).toEqual(["accident", "celebrity"]);
   });
+
+  it("matches a topic entered as a gerund to its verb form", () => {
+    expect(topicKeywords(["Plumbing"]).map((k) => k.keyword)).toEqual(["plumbing", "plumb"]);
+    expect(keywordRejection(trend({ title: "How to Plumb a Whole House" }), ["Plumbing"])).toMatchObject({
+      layer: "profile",
+    });
+  });
 });
 
 describe("safety checker shared memo (live mode)", () => {

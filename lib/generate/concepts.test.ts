@@ -155,7 +155,7 @@ describe("generateConcepts", () => {
   it("explains live AI is disabled when there is no cache entry or caller", async () => {
     const err = await generateConcepts(item, DEMO_PROFILE, {}).catch((e) => e);
     expect(err).toMatchObject({ kind: "disabled" });
-    expect(err.userMessage).toMatch(/Live AI is disabled/);
+    expect(err.userMessage).toMatch(/Fresh AI results aren't available/);
   });
 
   it("keeps the cached Saturday cinnamon-bun concept scheduled for Saturday", () => {

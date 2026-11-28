@@ -58,6 +58,8 @@ export function useCalendar() {
       return { entry: full, stored };
     },
     remove: (id: string) => update((list) => list.filter((e) => e.id !== id)),
+    updateEntry: (id: string, patch: Pick<CalendarEntry, "scheduledDate" | "concept">) =>
+      update((list) => list.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry))),
     markPosted: (id: string) =>
       update((list) => list.map((e) => (e.id === id ? { ...e, postedAt: new Date().toISOString() } : e))),
     unmarkPosted: (id: string) =>

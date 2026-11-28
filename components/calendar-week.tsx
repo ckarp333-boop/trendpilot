@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, CircleCheck, Clock, Trash2 } from "lucide-react";
+import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, CircleCheck, Clock, Pencil, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PlatformChip, SourceLink } from "@/components/trend-bits";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useCalendar, type CalendarEntry } from "@/lib/client/calendar-store";
-import { addDays, elapsed, formatDateTime, formatDay, fromISODate, startOfWeek, toISODate } from "@/lib/client/dates";
+import { normaliseHashtags, SavedConceptSchema, useCalendar, type CalendarEntry } from "@/lib/client/calendar-store";
+import { addDays, elapsed, formatDateTime, formatDay, fromISODate, scheduleWarnings, startOfWeek, toISODate } from "@/lib/client/dates";
 import { useHydrated } from "@/lib/client/local-store";
 
 export function CalendarWeek() {
@@ -34,7 +36,7 @@ export function CalendarWeek() {
 }
 
 function Week() {
-  const { entries, remove, markPosted, unmarkPosted } = useCalendar();
+  const { entries, remove, markPosted, unmarkPosted, updateEntry } = useCalendar();
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
   const todayIso = toISODate(new Date());
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
@@ -139,6 +141,7 @@ function Week() {
                       onDelete={() => onDelete(e)}
                       onPosted={() => markPosted(e.id)}
                       onUnposted={() => unmarkPosted(e.id)}
+                      onSaveEdit={(date, concept) => updateEntry(e.id, { scheduledDate: date, concept })}
                     />
                   </li>
                 ))}
@@ -174,13 +177,35 @@ function EntryCard({
   onDelete,
   onPosted,
   onUnposted,
+  onSaveEdit,
 }: {
   entry: CalendarEntry;
   onDelete: () => void;
   onPosted: () => void;
   onUnposted: () => void;
+  onSaveEdit: (date: string, concept: CalendarEntry["concept"]) => void;
 }) {
   const c = entry.concept;
+  const [editing, setEditing] = useState(false);
+  const [date, setDate] = useState(entry.scheduledDate);
+  const [hook, setHook] = useState(c.hook);
+  const [caption, setCaption] = useState(c.caption);
+  const [visualIdea, setVisualIdea] = useState(c.visualIdea);
+  const [hashtags, setHashtags] = useState(c.hashtags.join(" "));
+  const [postingWindow, setPostingWindow] = useState(c.postingWindow);
+  const [editError, setEditError] = useState<string | null>(null);
+  const warnings = scheduleWarnings(postingWindow, date, caption);
+
+  function saveEdit() {
+    const parsed = SavedConceptSchema.safeParse({ ...c, hook, caption, visualIdea, hashtags: normaliseHashtags(hashtags), postingWindow });
+    if (!parsed.success || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      setEditError(parsed.success ? "Choose a valid post date." : parsed.error.issues[0]?.message ?? "Check the post fields.");
+      return;
+    }
+    onSaveEdit(date, parsed.data);
+    setEditing(false);
+    setEditError(null);
+  }
   return (
     <article
       className={`space-y-2 rounded-xl border bg-card p-2.5 text-xs shadow-xs ${
@@ -195,20 +220,32 @@ function EntryCard({
           </span>
         )}
       </div>
-      <p className="flex items-center gap-1 text-muted-foreground">
-        <Clock aria-hidden className="size-3 shrink-0" />
-        {c.postingWindow}
-      </p>
-      <p className="text-[13px] font-medium leading-snug">{c.hook}</p>
-      <details className="group">
-        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Caption &amp; visual</summary>
-        <p className="mt-1.5 whitespace-pre-wrap">{c.caption}</p>
-        <p className="mt-1.5 text-muted-foreground">
-          <span className="font-medium text-foreground">Visual:</span> {c.visualIdea}
-        </p>
-        <p className="mt-1.5 text-primary">{c.hashtags.join(" ")}</p>
-      </details>
+      {editing ? (
+        <div className="space-y-2">
+          <label className="block space-y-1"><span>Post date</span><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <label className="block space-y-1"><span>Hook</span><Input value={hook} onChange={(e) => setHook(e.target.value)} /></label>
+          <label className="block space-y-1"><span>Caption</span><Textarea rows={4} value={caption} onChange={(e) => setCaption(e.target.value)} /></label>
+          <label className="block space-y-1"><span>Visual idea</span><Textarea rows={3} value={visualIdea} onChange={(e) => setVisualIdea(e.target.value)} /></label>
+          <label className="block space-y-1"><span>Hashtags</span><Input value={hashtags} onChange={(e) => setHashtags(e.target.value)} /></label>
+          <label className="block space-y-1"><span>Posting window</span><Input value={postingWindow} onChange={(e) => setPostingWindow(e.target.value)} /></label>
+          {warnings.length > 0 && <ul className="list-disc space-y-1 pl-4 text-amber-800">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
+          {editError && <p role="alert" className="text-destructive">{editError}</p>}
+          <div className="flex gap-2"><Button size="xs" onClick={saveEdit}>Save edit</Button><Button size="xs" variant="outline" onClick={() => setEditing(false)}>Cancel</Button></div>
+        </div>
+      ) : (
+        <>
+          <p className="flex items-center gap-1 text-muted-foreground"><Clock aria-hidden className="size-3 shrink-0" />{c.postingWindow}</p>
+          <p className="text-[13px] font-medium leading-snug">{c.hook}</p>
+          <details className="group">
+            <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Caption &amp; visual</summary>
+            <p className="mt-1.5 whitespace-pre-wrap">{c.caption}</p>
+            <p className="mt-1.5 text-muted-foreground"><span className="font-medium text-foreground">Visual:</span> {c.visualIdea}</p>
+            <p className="mt-1.5 text-primary">{c.hashtags.join(" ")}</p>
+          </details>
+        </>
+      )}
       <SourceLink url={entry.trendUrl} label="Trend source" />
+      {!editing && <Button size="xs" variant="outline" className="w-full" onClick={() => setEditing(true)}><Pencil aria-hidden className="size-3" /> Edit post</Button>}
       {entry.postedAt ? (
         <p className="text-muted-foreground">
           Posted {formatDateTime(entry.postedAt)} · {elapsed(entry.trendCapturedAt, entry.postedAt)} after the trend was

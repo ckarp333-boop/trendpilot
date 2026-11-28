@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/lib/client/local-store";
 import { useProfile } from "@/lib/client/profile-store";
 import { BrandProfileSchema, DEMO_PROFILE, type BrandProfile } from "@/lib/profile/schema";
@@ -72,17 +73,27 @@ const LABELS: Record<keyof BrandProfile, { label: string; hint?: string }> = {
 
 export function ProfileForm() {
   const hydrated = useHydrated();
-  // Remount the editor once the saved profile has been read from localStorage.
-  return <ProfileEditor key={hydrated ? "ready" : "ssr"} />;
+  // Do not expose editable fallback values before the saved localStorage profile is hydrated.
+  return hydrated ? (
+    <ProfileEditor />
+  ) : (
+    <section className="space-y-4" aria-busy="true">
+      <p className="sr-only" role="status">Loading saved profile…</p>
+      <Skeleton className="h-20 w-full rounded-2xl" />
+      <Skeleton className="h-48 w-full rounded-2xl" />
+    </section>
+  );
 }
 
 function ProfileEditor() {
   const { profile, isCustom, save, reset } = useProfile();
   const [draft, setDraft] = useState<Draft>(() => toDraft(profile));
   const [status, setStatus] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof BrandProfile, string>>>({});
 
   const set = (k: keyof BrandProfile) => (v: string) => {
     setDraft((d) => ({ ...d, [k]: v }));
+    setFieldErrors((current) => ({ ...current, [k]: undefined }));
     setStatus(null);
   };
 
@@ -90,11 +101,25 @@ function ProfileEditor() {
     e.preventDefault();
     const parsed = BrandProfileSchema.safeParse(fromDraft(draft));
     if (!parsed.success) {
-      const issue = parsed.error.issues[0];
-      const field = LABELS[issue.path[0] as keyof BrandProfile]?.label ?? "A field";
-      setStatus({ kind: "error", text: `${field}: ${issue.message}` });
+      const errors: Partial<Record<keyof BrandProfile, string>> = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as keyof BrandProfile;
+        const label = LABELS[key]?.label ?? "This field";
+        if (issue.code === "too_small") {
+          errors[key] = ["products", "audience", "postingPlatforms"].includes(key)
+            ? `Add at least one ${label.toLowerCase()} entry.`
+            : `${label} is required.`;
+        } else if (issue.code === "too_big") {
+          errors[key] = `${label} is too long or has too many entries.`;
+        } else {
+          errors[key] = `Check the ${label.toLowerCase()} field.`;
+        }
+      }
+      setFieldErrors(errors);
+      setStatus({ kind: "error", text: "Please correct the highlighted profile fields." });
       return;
     }
+    setFieldErrors({});
     // Identical to the demo: keep using the demo (and its saved AI results).
     const stored = sameProfile(parsed.data, DEMO_PROFILE) ? reset() : save(parsed.data);
     setDraft(toDraft(parsed.data));
@@ -116,10 +141,11 @@ function ProfileEditor() {
     <div className="space-y-1.5" key={k}>
       <Label htmlFor={`profile-${k}`}>{LABELS[k].label}</Label>
       {multiline ? (
-        <Textarea id={`profile-${k}`} rows={rows} value={draft[k]} onChange={(e) => set(k)(e.target.value)} />
+        <Textarea id={`profile-${k}`} rows={rows} value={draft[k]} aria-invalid={Boolean(fieldErrors[k])} aria-describedby={fieldErrors[k] ? `profile-${k}-error` : undefined} onChange={(e) => set(k)(e.target.value)} />
       ) : (
-        <Input id={`profile-${k}`} value={draft[k]} onChange={(e) => set(k)(e.target.value)} />
+        <Input id={`profile-${k}`} value={draft[k]} aria-invalid={Boolean(fieldErrors[k])} aria-describedby={fieldErrors[k] ? `profile-${k}-error` : undefined} onChange={(e) => set(k)(e.target.value)} />
       )}
+      {fieldErrors[k] && <p id={`profile-${k}-error`} className="text-sm text-destructive">{fieldErrors[k]}</p>}
       {LABELS[k].hint && <p className="text-xs text-muted-foreground">{LABELS[k].hint}</p>}
     </div>
   );
@@ -148,7 +174,7 @@ function ProfileEditor() {
         title="Brand profile"
         description={
           isCustom
-            ? "You're using your own edited profile. It's saved in this browser only."
+            ? "You're using your own edited profile, saved in this browser only. With live AI off, it can be saved but won't receive fresh scores or generated ideas; the Rise & Grind demo profile has saved examples."
             : "You're using the Rise & Grind Bakery demo profile (a fictional business). Edit anything to make it yours."
         }
       />
@@ -218,7 +244,7 @@ function ProfileEditor() {
             </p>
           ) : (
             <p className="text-xs text-muted-foreground sm:ml-auto sm:max-w-sm sm:text-right">
-              Editing the profile means fresh AI scores and ideas (up to 30 seconds). The demo profile uses saved
+              With live AI off, custom profiles save here but use no fresh scores or ideas. The demo profile has saved
               results.
             </p>
           )}

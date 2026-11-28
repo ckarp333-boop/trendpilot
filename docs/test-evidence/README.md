@@ -1,12 +1,13 @@
 # Test evidence
 
 The original Playwright and live-LLM evidence below is retained as historical baseline material.
-The current branch's latest unit test, end-to-end test, lint and production build results are recorded in
-[ui-customization-2026-11-28.md](ui-customization-2026-11-28.md).
+The latest security QA work and its test limits are recorded in
+[security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md).
 
 | Evidence | What it shows | Result |
 |---|---|---|
-| [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Current branch: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
+| [security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md) | Response headers, request validation, profile errors, scheduling, metrics, topic matching, mobile navigation and local security checks | **206 unit tests and 14 end-to-end tests passed**; lint, build and npm audit passed |
+| [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Prior branch baseline: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
 | [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Previous branch: live-AI guard and scheduling changes | **192 tests passed**; lint and build passed |
 | [unit-tests.txt](unit-tests.txt) | Historical full Vitest baseline (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |
 | [e2e-tests.txt](e2e-tests.txt) | Full Playwright output (`npx playwright test`) | **8 passed** |

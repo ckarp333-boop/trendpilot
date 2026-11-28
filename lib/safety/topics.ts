@@ -20,6 +20,14 @@ function singular(word: string): string {
   return word;
 }
 
+function verbStem(word: string): string | null {
+  if (!/ing$/i.test(word) || word.length < 6) return null;
+  let stem = word.slice(0, -3);
+  // running -> run; plumbing -> plumb
+  if (/(.)\1$/i.test(stem)) stem = stem.slice(0, -1);
+  return stem.length >= 3 ? stem : null;
+}
+
 export interface TopicKeyword {
   keyword: string;
   /** The profile topic this keyword came from, shown in the "Filtered out" reason. */
@@ -43,9 +51,14 @@ export function topicKeywords(topicsToAvoid: readonly string[]): TopicKeyword[] 
       // Singularise the last word so the matcher's plural suffix covers both forms.
       words[words.length - 1] = singular(words[words.length - 1]);
       const keyword = words.join(" ");
-      if (keyword.length < 3 || seen.has(keyword)) continue;
-      seen.add(keyword);
-      out.push({ keyword, topic });
+      const variants = [keyword];
+      const stem = verbStem(words[words.length - 1]);
+      if (stem) variants.push([...words.slice(0, -1), stem].join(" "));
+      for (const variant of variants) {
+        if (variant.length < 3 || seen.has(variant)) continue;
+        seen.add(variant);
+        out.push({ keyword: variant, topic });
+      }
     }
   }
   return out;

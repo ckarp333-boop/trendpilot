@@ -49,11 +49,11 @@ describe("POST /api/generate", () => {
   });
 
   it.each([
-    ["disabled", 503, /Live AI is disabled/],
+    ["disabled", 503, /Fresh AI results aren't available/],
     ["timeout", 504, /took too long/],
     ["invalid_output", 502, /couldn't read/],
     ["rate_limit", 429, /busy/],
-    ["config", 503, /isn't set up/],
+    ["config", 503, /aren't configured/],
   ] as const)("maps an LLM %s to %i with a friendly message", async (kind, status, message) => {
     getConceptsForTrend.mockRejectedValue(new LlmError(kind, "details that stay in the server log"));
     const res = await post({ trendId: "a" });
@@ -61,6 +61,7 @@ describe("POST /api/generate", () => {
     const json = await res.json();
     expect(json.error).toMatch(message);
     expect(JSON.stringify(json)).not.toContain("details that stay in the server log");
+    expect(JSON.stringify(json)).not.toMatch(/ALLOW_LIVE_AI|ANTHROPIC_API_KEY/);
   });
 
   it("hides unexpected errors behind a generic message", async () => {

@@ -18,8 +18,8 @@ export type LlmErrorKind = "disabled" | "config" | "timeout" | "rate_limit" | "r
 
 const USER_MESSAGES: Record<LlmErrorKind, string> = {
   disabled:
-    "Live AI is disabled for this demo. Use the cached demo profile, or enable ALLOW_LIVE_AI on the server to use a paid AI call.",
-  config: "The AI service isn't set up yet. Ask the team to add an Anthropic API key.",
+    "Fresh AI results aren't available for this profile in the demo. The Rise & Grind demo profile has saved examples; contact the team if you need fresh results for another profile.",
+  config: "Fresh AI results aren't configured for this demo. Contact the team for help.",
   timeout: "The AI took too long to respond. Please try again.",
   rate_limit: "The AI service is busy right now. Please wait a moment and try again.",
   refusal: "The AI declined this request. Try a different trend.",

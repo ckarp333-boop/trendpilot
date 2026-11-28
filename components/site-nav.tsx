@@ -19,7 +19,7 @@ export function SiteNav() {
       <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6">
         <nav aria-label="Main" className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-1">
           <BrandLogo />
-          <ul className="flex items-center gap-1 text-sm">
+          <ul className="flex flex-wrap items-center gap-1 text-sm">
             {NAV_LINKS.map(({ href, label, icon: Icon }) => (
               <li key={href}>
                 {/* usePathname() is runtime data: render a plain link until it streams in. */}

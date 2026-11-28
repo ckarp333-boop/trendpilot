@@ -34,7 +34,7 @@ bakery/cafe) and safe trends only** (see [docs/decisions.md](docs/decisions.md))
 | **Filtered out panel** | Every excluded trend is listed with the layer that caught it and why, so the filter is transparent. |
 | **Post ideas** | Pick a trend to get **3 original post concepts**: hook, caption, visual idea, hashtags, platform and posting window. Every field is editable. |
 | **Human approval** | Nothing is posted automatically. "Approve & save to calendar" is the only way a post moves forward. |
-| **Content calendar** | Week view of approved posts. Delete, or **Mark posted** to record speed to market. |
+| **Content calendar** | Week view of approved posts. Edit or delete a saved post, or **Mark posted** to record speed to market. Scheduling reminders flag past dates, repeated trend/date pairs, weekday mismatches, and time-sensitive, availability, or allergen claims. |
 | **Value metrics** | Toggle the metrics you care about (speed to market, time saved, attention, engagement, clicks), enter results per post, and see totals plus a one-line value statement. |
 | **Works offline for demos** | Runs from a saved YouTube snapshot and cached AI results, so the presentation doesn't depend on any API being reachable. |
 
@@ -165,12 +165,13 @@ they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:sa
 
 ## Test evidence
 
-- **198 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, metrics, the live-AI guard, scheduling warnings and appearance preferences.
-- **8 end-to-end tests** (Playwright), including the full **profile → trend → generate → save → calendar** flow, run with the AI key blanked and live AI explicitly disabled to prove the demo works from cached results.
+- **206 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings and appearance preferences.
+- **14 end-to-end tests** (Playwright) passed on the project Mac. They cover the full **profile → trend → generate → save → calendar** flow with live AI disabled, plus response headers, a 375px viewport, invalid metrics, calendar editing, profile validation and direct trend navigation.
+- **Security checks:** `npm audit --audit-level=moderate` reported 0 vulnerabilities. Local production responses include the configured security headers; malformed `/api/trends` JSON returns 400. These local checks do not confirm Vercel's deployed headers or deployment settings.
 - **Live LLM runs:** the safety filter kept 12 of 38 trending videos and caught **both prompt-injection probes**. Fit scores ranged from 8 to 62.
 
-The latest local verification also passed lint and the production build. Details are in
-[docs/test-evidence/ui-customization-2026-11-28.md](docs/test-evidence/ui-customization-2026-11-28.md)
+The latest local verification also passed lint and the production build. Full details, including QA limitations, are in
+[docs/test-evidence/security-qa-remediation-2026-11-28.md](docs/test-evidence/security-qa-remediation-2026-11-28.md)
 and the [test evidence index](docs/test-evidence/README.md).
 
 ## Known limitations
@@ -182,12 +183,12 @@ and the [test evidence index](docs/test-evidence/README.md).
 - **Fit scores and ideas are AI-generated** and can be generic or miss local nuance. They're starting points, not finished posts.
 - **Live AI is opt-in and may incur charges.** `ALLOW_LIVE_AI` defaults to `false` and is checked
   on the server for every Anthropic request. With it off, cached demo results still work; profiles
-  without cached results show a clear message that live AI is disabled.
+  without cached results show that fresh results are unavailable. The fictional Rise & Grind demo profile has saved examples; edited profiles do not have matching saved scores or post ideas.
 - **One industry, one platform:** prompts and the demo profile are tuned for a bakery/cafe and YouTube trends.
 - **Browser-only storage:** the profile, appearance preferences, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them. Uploaded logos stay in the browser and are limited to PNG, JPEG or WebP images up to 1 MB.
 - **Metrics are owner-entered;** there's no connection to Instagram, TikTok or Facebook analytics.
-- **Edited profiles have no cached AI results.** They need live AI enabled and an Anthropic key to
-  calculate fresh scores and ideas (about 10–30 seconds, with possible API cost).
+- **Edited profiles have no cached AI results.** Fresh scores and ideas require a deliberate server-side live-AI configuration and may incur API cost. No paid calls are required for the cached demo.
+- **Security headers:** the app sets a baseline Content Security Policy and standard browser security headers. The CSP allows inline scripts and styles for Next.js hydration and the current UI; this is not a nonce-based strict CSP. Verify deployed responses after Vercel configuration changes.
 - **Theme follows the system setting** (light or dark) by default. Users can customize button, background, panel, form-field and font colors, plus font family; the page adjusts text and panels for contrast unless the user picks a font color.
 
 ## Data sourcing disclaimer

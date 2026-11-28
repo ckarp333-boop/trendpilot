@@ -11,6 +11,7 @@ import {
   Timer,
   Zap,
 } from "lucide-react";
+import { useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { Input } from "@/components/ui/input";
 import { useCalendar, type CalendarEntry } from "@/lib/client/calendar-store";
@@ -21,6 +22,7 @@ import {
   formatHours,
   METRICS,
   MAX_COUNT,
+  isValidCountInput,
   parseCount,
   speedHours,
   type EnteredField,
@@ -238,6 +240,8 @@ function PostRow({
   onChange: (field: EnteredField, value: number | undefined) => void;
 }) {
   const hours = speedHours(entry);
+  const [drafts, setDrafts] = useState<Partial<Record<EnteredField, string>>>({});
+  const [invalidFields, setInvalidFields] = useState<Set<EnteredField>>(() => new Set());
   return (
     <tr>
       <th scope="row" className="max-w-xs px-3 py-2 text-left font-normal">
@@ -252,19 +256,47 @@ function PostRow({
       )}
       {metrics.map((m) => {
         const { field } = FIELD[m.key];
+        const value = drafts[field] ?? (values[field] === undefined ? "" : String(values[field]));
+        const invalid = invalidFields.has(field);
         return (
           <td key={m.key} className="px-3 py-2">
-            <Input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={MAX_COUNT}
-              step={1}
-              className="w-28"
-              aria-label={`${m.label} for "${entry.concept.hook}"`}
-              value={values[field] ?? ""}
-              onChange={(e) => onChange(field, parseCount(e.target.value))}
-            />
+            <div className="space-y-1">
+              <Input
+                type="text"
+                inputMode="numeric"
+                className="w-28"
+                aria-label={`${m.label} for "${entry.concept.hook}"`}
+                aria-invalid={invalid}
+                aria-describedby={invalid ? `${entry.id}-${field}-error` : undefined}
+                value={value}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  const valid = isValidCountInput(raw);
+                  setDrafts((current) => ({ ...current, [field]: raw }));
+                  setInvalidFields((current) => {
+                    const next = new Set(current);
+                    if (valid) next.delete(field);
+                    else next.add(field);
+                    return next;
+                  });
+                  if (valid) onChange(field, parseCount(raw));
+                }}
+                onBlur={() => {
+                  if (isValidCountInput(value)) {
+                    setDrafts((current) => {
+                      const next = { ...current };
+                      delete next[field];
+                      return next;
+                    });
+                  }
+                }}
+              />
+              {invalid && (
+                <p id={`${entry.id}-${field}-error`} className="w-32 text-xs text-destructive">
+                  Enter a whole number from 0 to {nf.format(MAX_COUNT)}.
+                </p>
+              )}
+            </div>
           </td>
         );
       })}
