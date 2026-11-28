@@ -157,3 +157,15 @@ Scope and design decisions, newest last.
 - **Not added:** shares/reposts (not in the public API; only the owner's own channel analytics
   has them), dislikes (private since 2021), and comment text (personal data).
 - **Channel IDs aren't stored.** They're used only to look up subscriber counts.
+
+## 2026-11-28 — Appearance customization
+- **Per-browser preferences:** users can choose a brand/button color, page background, panel and
+  text-field colors, font color and font family, and upload an
+  optional logo. Choices are saved in localStorage, consistent with the profile, calendar and
+  metrics; there is no account-level sync. Appearance edits stay as a draft until the user saves
+  changes.
+- **Color scope:** users adjust page background, panels, form fields, and primary actions separately.
+  Text and panel contrast are derived from the chosen colors by default. Safety, warning and
+  destructive colors remain reserved for their existing meanings.
+- **Logo and font scope:** logos are limited to PNG, JPEG or WebP files up to 1 MB. Font choices use
+  the bundled Geist font or system fonts, so the browser makes no new font requests.
