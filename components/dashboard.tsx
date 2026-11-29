@@ -51,8 +51,8 @@ export function Dashboard() {
       <div className="rounded-xl border border-primary/25 bg-brand-soft px-4 py-3 text-sm" role="note">
         <p className="font-medium">YouTube is currently the only live trend source.</p>
         <p className="mt-1 text-muted-foreground">
-          X, Facebook, Instagram, and TikTok trend connections are not active yet. You can include clearly labeled
-          synthetic examples below to preview a multi-channel dashboard.
+          X, Facebook, Instagram, and TikTok are future-work mock-ups, not active trend connections. You can include
+          clearly labeled synthetic examples below to preview a multi-channel dashboard.
         </p>
       </div>
 

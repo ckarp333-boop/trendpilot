@@ -46,9 +46,10 @@ export function SocialConnections() {
       <div role="status" className="flex gap-3 rounded-2xl border border-warning/30 bg-warning-soft p-4 text-sm text-warning-foreground">
         <LockKeyhole aria-hidden className="mt-0.5 size-5 shrink-0" />
         <p>
-          <strong>No social accounts are connected.</strong> The connect controls will be enabled after the platform apps,
-          approved permissions, login flow, and secure server-side token storage are configured. No credentials are
-          requested or stored on this page.
+          <strong>Future-work mock-up: no social accounts are connected.</strong> YouTube is the only live trend-discovery
+          source; the other channel cards show planned connections and are not active integrations. The connect controls
+          will be enabled after platform apps, approved permissions, login flow, and secure server-side token storage are
+          configured. No credentials are requested or stored on this page.
         </p>
       </div>
 

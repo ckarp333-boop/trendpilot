@@ -11,6 +11,7 @@ const THEME_PROPERTIES = [
   "--foreground",
   "--card",
   "--card-foreground",
+  "--card-muted-foreground",
   "--popover",
   "--popover-foreground",
   "--secondary",
@@ -38,12 +39,16 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     for (const property of THEME_PROPERTIES) root.style.removeProperty(property);
 
     const background = appearance.backgroundColor;
+    let panelBackground: string | undefined = appearance.panelColor ?? undefined;
+    let panelForeground: string | undefined;
     if (background) {
       const foreground = contrastingText(background);
+      panelForeground = foreground;
       const darkForeground = foreground === WHITE;
       const defaultPanel = darkForeground
         ? `color-mix(in oklch, ${background} 88%, white)`
         : `color-mix(in oklch, ${background} 94%, white)`;
+      panelBackground ??= defaultPanel;
       const secondary = `color-mix(in oklch, ${background} 92%, ${foreground})`;
       const muted = `color-mix(in oklch, ${background} 95%, ${foreground})`;
       root.style.setProperty("--background", background);
@@ -63,7 +68,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     }
 
     if (appearance.panelColor) {
-      const panelForeground = appearance.fontColor ?? contrastingText(appearance.panelColor);
+      panelForeground = appearance.fontColor ?? contrastingText(appearance.panelColor);
       root.style.setProperty("--card", appearance.panelColor);
       root.style.setProperty("--card-foreground", panelForeground);
       root.style.setProperty("--popover", appearance.panelColor);
@@ -73,12 +78,20 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     if (appearance.fieldColor) root.style.setProperty("--field-background", appearance.fieldColor);
 
     if (appearance.fontColor) {
+      panelForeground = appearance.fontColor;
       root.style.setProperty("--foreground", appearance.fontColor);
       root.style.setProperty("--card-foreground", appearance.fontColor);
       root.style.setProperty("--popover-foreground", appearance.fontColor);
       root.style.setProperty("--secondary-foreground", appearance.fontColor);
       root.style.setProperty("--muted-foreground", appearance.fontColor);
       root.style.setProperty("--accent-foreground", appearance.fontColor);
+    }
+
+    if (panelBackground || appearance.fontColor) {
+      root.style.setProperty(
+        "--card-muted-foreground",
+        `color-mix(in oklch, ${panelForeground ?? "var(--foreground)"} 80%, ${panelBackground ?? "var(--card)"})`,
+      );
     }
 
     if (appearance.brandColor) {

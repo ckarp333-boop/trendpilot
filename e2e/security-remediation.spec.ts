@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const captured = "2026-11-25T10:00:00.000Z";
+const today = new Date();
+const mondayOffset = (today.getDay() + 6) % 7;
+const saturdayThisWeek = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset + 5);
+const scheduledSaturday = [
+  saturdayThisWeek.getFullYear(),
+  String(saturdayThisWeek.getMonth() + 1).padStart(2, "0"),
+  String(saturdayThisWeek.getDate()).padStart(2, "0"),
+].join("-");
 const calendarEntry = {
   id: "qa-entry",
   trendId: "qa-trend",
@@ -16,7 +24,7 @@ const calendarEntry = {
     platform: "Instagram",
     postingWindow: "Saturday 8:00-10:00 AM",
   },
-  scheduledDate: "2026-11-28",
+  scheduledDate: scheduledSaturday,
   createdAt: captured,
 };
 
