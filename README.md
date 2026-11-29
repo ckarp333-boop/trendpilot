@@ -172,10 +172,10 @@ they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:sa
 
 ## Test evidence
 
-The latest local verification, run on the project Mac on 2026-11-29 after the QA fixes, passed:
+The latest local verification, run on 2026-11-29 after the final QA fixes (PR #23), passed:
 
-- **214 unit tests** (`npm test`, Vitest), covering safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings, appearance preferences, platform lists, and dashboard sorting.
-- **14 end-to-end tests** (`npm run test:e2e`, Playwright), covering the **profile → trend → generate → save → calendar** flow with live AI disabled, plus security headers, a 375px viewport, invalid metrics, calendar editing, profile validation, direct trend navigation, sorting, synthetic-example disclosure, and the post-ideas link.
+- **217 unit tests** (`npm test`, Vitest), covering safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings, appearance preferences, platform lists, dashboard sorting, topic-keyword stems, and stored demo-metric dates.
+- **16 end-to-end tests** (`npm run test:e2e`, Playwright), covering the **profile → trend → generate → save → calendar** flow with live AI disabled, plus security headers, a 375px viewport, invalid metrics, calendar editing (including cancelling an edit and moving a post to another week), profile validation, direct trend navigation, sorting, synthetic-example disclosure, and the post-ideas link.
 - `npm run lint` and `npm run build` passed.
 
 The latest QA fixes cover a date-stable calendar test fixture, clear mock-up messaging and removal of unused credential placeholders, more precise schedule warnings, destination-aware channel summaries, and early appearance-theme application with improved panel contrast. They were merged into team `main` in PR #21 as `6b8ee17`. Full results are in [the QA follow-up](docs/test-evidence/qa-bug-fixes-2026-11-29.md) and the [test evidence index](docs/test-evidence/README.md).
