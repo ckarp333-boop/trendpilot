@@ -1,11 +1,12 @@
 # Test evidence
 
 The original Playwright and live-LLM evidence below is retained as historical baseline material.
-The latest security QA work and its test limits are recorded in
-[security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md).
+The latest QA fixes and their test limits are recorded in
+[qa-bug-fixes-2026-11-29.md](qa-bug-fixes-2026-11-29.md).
 
 | Evidence | What it shows | Result |
 |---|---|---|
+| [qa-bug-fixes-2026-11-29.md](qa-bug-fixes-2026-11-29.md) | Resolution of five Claude-assisted QA findings covering test date stability, connection mock-up scope, schedule warnings, channel overview, and appearance hydration/contrast | **214 unit tests and 14 end-to-end tests passed**; lint and production build passed |
 | [security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md) | Response headers, request validation, profile errors, scheduling, metrics, topic matching, mobile navigation and local security checks | **206 unit tests and 14 end-to-end tests passed**; lint, build and npm audit passed |
 | [security-follow-up-2026-11-29.md](security-follow-up-2026-11-29.md) | Current deployed CORS responses, malformed API request handling, dependency audit and outstanding public-route controls | Homepage returns wildcard CORS; tested API responses do not. App-level authentication and rate limiting are not implemented. |
 | [social-channel-restoration-2026-11-29.md](social-channel-restoration-2026-11-29.md) | Restored YouTube and X in the social connection and synthetic metrics framework | **209 unit tests and 14 end-to-end tests passed**; lint and build passed |
