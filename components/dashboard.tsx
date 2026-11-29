@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Filter, Link2, Radar, ShieldCheck, ShieldOff, Sparkles, Trophy } from "lucide-react";
+import { useState } from "react";
+import { sortTrends, type TrendSort } from "@/lib/generate/sort-trends";
 import { Disclaimer } from "@/components/disclaimer";
 import { PageHeader } from "@/components/page-header";
 import {
@@ -10,6 +12,7 @@ import {
   LAYER_LABELS,
   LAYER_TONES,
   PlatformBadges,
+  PlatformChip,
   Signals,
   SourceLink,
   Views,
@@ -44,6 +47,14 @@ export function Dashboard() {
       <Disclaimer
         snapshotDate={state.status === "ready" ? formatSnapshotDate(state.data.snapshot.fetchedAt) : undefined}
       />
+
+      <div className="rounded-xl border border-primary/25 bg-brand-soft px-4 py-3 text-sm" role="note">
+        <p className="font-medium">YouTube is currently the only live trend source.</p>
+        <p className="mt-1 text-muted-foreground">
+          X, Facebook, Instagram, and TikTok trend connections are not active yet. You can include clearly labeled
+          synthetic examples below to preview a multi-channel dashboard.
+        </p>
+      </div>
 
       {state.status === "loading" && <LoadingTrends custom={isCustom} />}
 
@@ -117,6 +128,10 @@ function LoadingTrends({ custom }: { custom: boolean }) {
 }
 
 function TrendResults({ data }: { data: TrendsResponse }) {
+  const [sort, setSort] = useState<TrendSort>("fit");
+  const [includeSynthetic, setIncludeSynthetic] = useState(false);
+  const sortedTrends = sortTrends(data.kept, sort, data.snapshot.fetchedAt);
+
   return (
     <>
       {(data.snapshot.warning || data.fitError) && (
@@ -126,12 +141,39 @@ function TrendResults({ data }: { data: TrendsResponse }) {
       )}
 
       <div className="space-y-3">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-lg font-semibold">
             {data.kept.length} safe {data.kept.length === 1 ? "trend" : "trends"}
           </h2>
-          <p className="text-xs text-muted-foreground">Highest fit first</p>
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>Sort by</span>
+            <select
+              aria-label="Sort trends"
+              className="h-9 rounded-lg border bg-field px-2 text-foreground"
+              value={sort}
+              onChange={(event) => setSort(event.target.value as TrendSort)}
+            >
+              <option value="fit">Best fit</option>
+              <option value="views">Most views</option>
+              <option value="velocity">Fastest rising</option>
+              <option value="engagement">Highest engagement</option>
+            </select>
+          </label>
         </div>
+
+        <label className="flex cursor-pointer items-start gap-2 rounded-xl border bg-card px-4 py-3 text-sm">
+          <input
+            type="checkbox"
+            checked={includeSynthetic}
+            onChange={(event) => setIncludeSynthetic(event.target.checked)}
+            aria-label="Include synthetic examples from other platforms"
+            className="mt-0.5 accent-primary"
+          />
+          <span>
+            <span className="block font-medium">Include synthetic examples from other platforms</span>
+            <span className="text-muted-foreground">Illustrative content themes only; not live trends or account data.</span>
+          </span>
+        </label>
 
         {data.kept.length === 0 ? (
           <div className="rounded-2xl border border-dashed bg-card p-8 text-center text-muted-foreground">
@@ -140,7 +182,7 @@ function TrendResults({ data }: { data: TrendsResponse }) {
           </div>
         ) : (
           <ol className="space-y-3" aria-label="Safe trends">
-            {data.kept.map(({ item, fit }, i) => {
+            {sortedTrends.map(({ item, fit }, i) => {
               const href = `/trends/${encodeURIComponent(item.id)}`;
               return (
                 <li key={item.id}>
@@ -158,16 +200,13 @@ function TrendResults({ data }: { data: TrendsResponse }) {
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-medium tabular-nums text-muted-foreground">#{i + 1}</span>
-                        {i === 0 && (
+                        {i === 0 && sort === "fit" && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-primary">
                             <Trophy aria-hidden className="size-3" /> Best fit
                           </span>
                         )}
                       </div>
-                      <Link
-                        href={href}
-                        className="block font-medium leading-snug after:absolute after:inset-0 after:rounded-2xl hover:text-primary"
-                      >
+                      <Link href={href} className="block font-medium leading-snug after:absolute after:inset-0 after:rounded-2xl hover:text-primary">
                         {item.title}
                       </Link>
                       {fit && (
@@ -184,12 +223,12 @@ function TrendResults({ data }: { data: TrendsResponse }) {
                       </div>
                     </div>
                     <div className="hidden items-center sm:flex">
-                      <span
-                        aria-hidden
-                        className={`${buttonVariants({ size: "sm" })} gap-1 transition-transform group-hover:translate-x-0.5`}
+                      <Link
+                        href={href}
+                        className={`${buttonVariants({ size: "sm" })} relative z-10 gap-1 transition-transform group-hover:translate-x-0.5`}
                       >
                         Get post ideas <ArrowRight className="size-3.5" />
-                      </span>
+                      </Link>
                     </div>
                   </article>
                 </li>
@@ -199,8 +238,38 @@ function TrendResults({ data }: { data: TrendsResponse }) {
         )}
       </div>
 
+      {includeSynthetic && <SyntheticPlatformExamples />}
+
       <FilteredOutPanel items={data.filteredOut} />
     </>
+  );
+}
+
+const SYNTHETIC_EXAMPLES = [
+  { platform: "X", idea: "Share a quick behind-the-scenes bakery moment with a short, timely caption." },
+  { platform: "Facebook", idea: "Invite the local community to vote on a seasonal pastry flavor." },
+  { platform: "Instagram", idea: "Show a close-up, step-by-step pastry decorating Reel." },
+  { platform: "TikTok", idea: "Try a short ‘from dough to display case’ video concept." },
+];
+
+function SyntheticPlatformExamples() {
+  return (
+    <section className="space-y-3 rounded-2xl border border-dashed bg-card p-4" aria-labelledby="synthetic-examples-title">
+      <div>
+        <h2 id="synthetic-examples-title" className="font-semibold">Synthetic platform examples</h2>
+        <p className="text-sm text-muted-foreground">
+          These are illustrative content themes, not trends retrieved from a social platform.
+        </p>
+      </div>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {SYNTHETIC_EXAMPLES.map(({ platform, idea }) => (
+          <li key={platform} className="flex items-start gap-2 rounded-xl border bg-background/50 p-3 text-sm">
+            <PlatformChip platform={platform} />
+            <span>{idea}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

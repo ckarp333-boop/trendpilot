@@ -33,7 +33,7 @@ destinations.
 |---|---|
 | **Brand profile** | Prefilled for the demo bakery: products, values, tone, audience, platforms, opening hours and topics to avoid. Editable and saved in the browser, with a one-click reset. |
 | **Appearance customization** | Choose background, panel, text-field, and button colors; select a font and text color; and add an optional logo. Save changes to apply them. Preferences stay in the current browser. |
-| **Safe trend list** | Trending YouTube videos pass a four-layer safety filter. Each remaining trend gets a **fit score (0–100)** with a one-line reason, a category badge, a link to the source video, and **engagement signals**: velocity (views per hour), engagement rate ((likes + comments) / views) and breakout ratio (views / channel subscribers). |
+| **Dashboard and safe trend list** | YouTube is currently the only live trend source. Sort safe videos by brand fit, views, velocity or engagement. An optional panel shows clearly labeled synthetic content examples for other platforms; these are not live trends or account data. “Get post ideas” opens the selected trend. Each real trend passes a four-layer safety filter and shows a fit score, reason, source link and public engagement signals. |
 | **Filtered out panel** | Every excluded trend is listed with the layer that caught it and why, so the filter is transparent. |
 | **Post ideas** | Pick a trend to get **3 original post concepts**: hook, caption, visual idea, hashtags, platform and posting window. Every field is editable. |
 | **Human approval** | Nothing is posted automatically. "Approve & save to calendar" is the only way a post moves forward. |
