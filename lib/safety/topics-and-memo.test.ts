@@ -30,6 +30,12 @@ describe("topics to avoid: words that end in s but aren't plurals", () => {
       layer: "profile",
     });
   });
+
+  it("drops 3-letter verb stems that match everyday words", () => {
+    expect(topicKeywords(["Gambling and betting"]).map((k) => k.keyword)).toEqual(["gambling", "gambl", "betting"]);
+    expect(keywordRejection(trend({ title: "You bet these buns are good" }), ["Gambling and betting"])).toBeNull();
+    expect(keywordRejection(trend({ title: "Sports betting tips" }), ["Gambling and betting"])?.layer).toBe("profile");
+  });
 });
 
 describe("safety checker shared memo (live mode)", () => {

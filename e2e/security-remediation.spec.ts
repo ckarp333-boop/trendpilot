@@ -69,6 +69,30 @@ test("a saved calendar post can be edited", async ({ page }) => {
   await expect(page.getByText("Updated caption.")).toBeVisible();
 });
 
+test("cancelling a calendar edit discards the typed changes", async ({ page }) => {
+  await page.addInitScript((entry) => localStorage.setItem("trendpilot.calendar.v1", JSON.stringify([entry])), calendarEntry);
+  await page.goto("/calendar");
+  await page.getByRole("button", { name: "Edit post" }).click();
+  await page.getByLabel("Caption").fill("Unsaved typing.");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "Edit post" }).click();
+  await expect(page.getByLabel("Caption")).not.toHaveValue("Unsaved typing.");
+});
+
+test("moving a calendar post to another week says where it went", async ({ page }) => {
+  await page.addInitScript((entry) => localStorage.setItem("trendpilot.calendar.v1", JSON.stringify([entry])), calendarEntry);
+  const [y, m, d] = scheduledSaturday.split("-").map(Number);
+  const nextWeek = new Date(y, m - 1, d + 7);
+  const nextWeekIso = [nextWeek.getFullYear(), String(nextWeek.getMonth() + 1).padStart(2, "0"), String(nextWeek.getDate()).padStart(2, "0")].join("-");
+  await page.goto("/calendar");
+  await page.getByRole("button", { name: "Edit post" }).click();
+  await page.getByLabel("Post date").fill(nextWeekIso);
+  await page.getByRole("button", { name: "Save edit" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Moved" })).toBeVisible();
+  await page.getByRole("button", { name: "Go to that week" }).click();
+  await expect(page.getByRole("button", { name: "Edit post" })).toBeVisible();
+});
+
 test("profile validation points to the field with plain-language guidance", async ({ page }) => {
   await page.goto("/profile");
   await page.getByLabel("Business name").fill("");

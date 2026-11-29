@@ -17,7 +17,7 @@ export interface SyntheticFetchResult {
 
 export const SyntheticFetchResultSchema = z.object({
   source: z.literal("synthetic"),
-  fetchedAt: z.string(),
+  fetchedAt: z.iso.datetime(),
   channels: z.array(z.object({
     platform: z.enum(["youtube", "x", "facebook", "instagram", "tiktok"]),
     posts: z.number().int().nonnegative(),
