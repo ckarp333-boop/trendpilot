@@ -1,6 +1,6 @@
 # QA bug-fix verification — 2026-11-29
 
-This note records five fixes made after a teammate's Claude-assisted bug review. The changes were committed on `docs/rubric-final-polish` as `1e2e705` (`Fix five QA findings.`). No live social API calls or paid AI calls were made during verification.
+This note records five fixes made after a teammate's Claude-assisted bug review. The changes were committed on `docs/rubric-final-polish` as `1e2e705` (`Fix five QA findings.`), then merged into team `main` in PR #21 as `6b8ee17`. No live social API calls or paid AI calls were made during verification.
 
 ## Findings addressed
 

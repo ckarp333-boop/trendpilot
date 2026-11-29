@@ -1,16 +1,17 @@
 # Test evidence
 
-The original Playwright and live-LLM evidence below is retained as historical baseline material.
-The latest QA fixes and their test limits are recorded in
-[qa-bug-fixes-2026-11-29.md](qa-bug-fixes-2026-11-29.md).
+The latest local regression run on 2026-11-29 passed **214 unit tests, 14 end-to-end tests, lint,
+and the production build**. This records the state after social-channel restoration, dashboard
+sorting/synthetic examples, and the five QA fixes. Live LLM runs and older test counts below are
+historical evidence from earlier checkpoints.
 
 | Evidence | What it shows | Result |
 |---|---|---|
 | [qa-bug-fixes-2026-11-29.md](qa-bug-fixes-2026-11-29.md) | Resolution of five Claude-assisted QA findings covering test date stability, connection mock-up scope, schedule warnings, channel overview, and appearance hydration/contrast | **214 unit tests and 14 end-to-end tests passed**; lint and production build passed |
+| [dashboard-sort-and-synthetic-mode-2026-11-29.md](dashboard-sort-and-synthetic-mode-2026-11-29.md) | YouTube-only live trend source, explicit synthetic examples, selectable sort options, working post-ideas navigation | **214 unit tests and 14 end-to-end tests passed**; lint and build passed |
+| [social-channel-restoration-2026-11-29.md](social-channel-restoration-2026-11-29.md) | YouTube and X retained in the multi-channel framework with Facebook, Instagram and TikTok | **209 unit tests and 14 end-to-end tests passed**; lint and build passed |
 | [security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md) | Response headers, request validation, profile errors, scheduling, metrics, topic matching, mobile navigation and local security checks | **206 unit tests and 14 end-to-end tests passed**; lint, build and npm audit passed |
-| [security-follow-up-2026-11-29.md](security-follow-up-2026-11-29.md) | Current deployed CORS responses, malformed API request handling, dependency audit and outstanding public-route controls | Homepage returns wildcard CORS; tested API responses do not. App-level authentication and rate limiting are not implemented. |
-| [social-channel-restoration-2026-11-29.md](social-channel-restoration-2026-11-29.md) | Restored YouTube and X in the social connection and synthetic metrics framework | **209 unit tests and 14 end-to-end tests passed**; lint and build passed |
-| [dashboard-sort-and-synthetic-mode-2026-11-29.md](dashboard-sort-and-synthetic-mode-2026-11-29.md) | Dashboard source notice, optional synthetic examples, sorting and post-ideas navigation | **214 unit tests and 14 end-to-end tests passed**; lint and build passed |
+| [security-follow-up-2026-11-29.md](security-follow-up-2026-11-29.md) | Deployed CORS spot checks, malformed API request handling, dependency audit and remaining public-route controls | Homepage returned wildcard CORS; tested API responses did not. App-level authentication and rate limiting are not implemented. |
 | [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Prior branch baseline: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
 | [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Previous branch: live-AI guard and scheduling changes | **192 tests passed**; lint and build passed |
 | [unit-tests.txt](unit-tests.txt) | Historical full Vitest baseline (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |
@@ -50,6 +51,8 @@ request before the SDK can contact Anthropic when the flag is off.
 - **Main flow:** profile → trend → generate → edit → approve & save → calendar → mark posted → delete.
 - A filtered-out trend can't be used to generate posts.
 - Metrics: totals, owner-entered values, toggles, persistence across reloads; empty state.
+- Dashboard: sort options, synthetic-example notice/opt-in, and navigation from a safe trend to post ideas.
+- Channel framework: YouTube and X remain present alongside Facebook, Instagram and TikTok; connection buttons stay disabled.
 - Navigation, active-page highlight, page titles, friendly 404 and unknown-trend pages.
 
 ## Reproduce
