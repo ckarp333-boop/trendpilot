@@ -8,6 +8,7 @@ The latest security QA work and its test limits are recorded in
 |---|---|---|
 | [security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md) | Response headers, request validation, profile errors, scheduling, metrics, topic matching, mobile navigation and local security checks | **206 unit tests and 14 end-to-end tests passed**; lint, build and npm audit passed |
 | [social-channel-restoration-2026-11-29.md](social-channel-restoration-2026-11-29.md) | Restored YouTube and X in the social connection and synthetic metrics framework | **209 unit tests and 14 end-to-end tests passed**; lint and build passed |
+| [dashboard-sort-and-synthetic-mode-2026-11-29.md](dashboard-sort-and-synthetic-mode-2026-11-29.md) | Dashboard source notice, optional synthetic examples, sorting and post-ideas navigation | **214 unit tests and 14 end-to-end tests passed**; lint and build passed |
 | [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Prior branch baseline: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
 | [local-verification-2026-11-28.md](local-verification-2026-11-28.md) | Previous branch: live-AI guard and scheduling changes | **192 tests passed**; lint and build passed |
 | [unit-tests.txt](unit-tests.txt) | Historical full Vitest baseline (`npx vitest run --reporter=verbose`) | **144 passed**, 11 files |

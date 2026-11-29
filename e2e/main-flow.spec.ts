@@ -28,13 +28,22 @@ test("profile -> trend -> generate -> save -> calendar", async ({ page }) => {
     "href",
     /^https:\/\/www\.youtube\.com\/watch\?v=/,
   );
+  const sort = page.getByRole("combobox", { name: "Sort trends" });
+  await sort.selectOption("views");
+  await expect(sort).toHaveValue("views");
+  await sort.selectOption("fit");
+  await page.getByRole("checkbox", { name: "Include synthetic examples from other platforms" }).check();
+  await expect(page.getByRole("heading", { name: "Synthetic platform examples" })).toBeVisible();
+  await expect(page.getByText(/not trends retrieved from a social platform/)).toBeVisible();
+  await page.getByRole("checkbox", { name: "Include synthetic examples from other platforms" }).uncheck();
+
   await page.getByText(/^Filtered out \(\d+\)/).click();
   await expect(page.getByRole("list", { name: "Filtered out trends" }).getByText("Category").first()).toBeVisible();
   await expect(page.getByRole("note", { name: "Disclaimer" })).toContainText("need your approval");
 
   // 3. Open the top trend and generate concepts (served from the cache).
   const topTitle = (await trends.first().getByRole("link").first().textContent())!.trim();
-  await trends.first().getByRole("link").first().click();
+  await trends.first().getByRole("link", { name: /Get post ideas/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(topTitle);
   await page.getByRole("button", { name: "Generate 3 post ideas" }).click();
   // Count the three idea cards. Each card can contain a nested reminder list.
