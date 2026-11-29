@@ -33,7 +33,7 @@ import {
 import { useMetrics } from "@/lib/client/metrics-store";
 import { useProfile } from "@/lib/client/profile-store";
 import { useSyntheticMetrics } from "@/lib/client/social-metrics-store";
-import { SOCIAL_PLATFORMS, type SocialPlatformId } from "@/lib/social/platforms";
+import { type SocialPlatformId } from "@/lib/social/platforms";
 import { Button } from "@/components/ui/button";
 
 const nf = new Intl.NumberFormat("en-CA");
@@ -68,21 +68,23 @@ function Metrics() {
   const { result: syntheticFetch, fetch: fetchDemoMetrics, clear: clearDemoMetrics } = useSyntheticMetrics();
   const [platformFilter, setPlatformFilter] = useState("all");
   const [view, setView] = useState<"overview" | "fetch">("overview");
-  const platforms = Array.from(new Set([
-    ...SOCIAL_PLATFORMS.map(({ name }) => name),
-    ...profile.postingPlatforms,
-    ...entries.map((entry) => entry.concept.platform),
-  ]))
-    .map((platform) => platform.trim())
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b));
+  const platformNames = [...profile.postingPlatforms, ...entries.map((entry) => entry.concept.platform)];
+  const platforms = Array.from(
+    platformNames.reduce((unique, value) => {
+      const platform = value.trim();
+      const key = platform.toLocaleLowerCase();
+      if (key && !unique.has(key)) unique.set(key, platform);
+      return unique;
+    }, new Map<string, string>()).values(),
+  ).sort((a, b) => a.localeCompare(b));
+  const normalizePlatform = (platform: string) => platform.trim().toLocaleLowerCase();
   const visibleEntries = platformFilter === "all"
     ? entries
-    : entries.filter((entry) => entry.concept.platform.toLocaleLowerCase() === platformFilter.toLocaleLowerCase());
+    : entries.filter((entry) => normalizePlatform(entry.concept.platform) === normalizePlatform(platformFilter));
   const totals = computeTotals(visibleEntries, state.values);
   const sorted = [...visibleEntries].sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate));
   const channelSummaries = platforms.map((platform) => {
-    const channelEntries = entries.filter((entry) => entry.concept.platform.toLocaleLowerCase() === platform.toLocaleLowerCase());
+    const channelEntries = entries.filter((entry) => normalizePlatform(entry.concept.platform) === normalizePlatform(platform));
     return { platform, totals: computeTotals(channelEntries, state.values) };
   });
   const enteredMetrics = METRICS.filter((m) => m.key !== "speed" && isEnabled(m.key)) as {
@@ -172,7 +174,7 @@ function Metrics() {
       <section aria-labelledby="channel-summary-heading" className="space-y-3">
         <div>
           <h2 id="channel-summary-heading" className="text-lg font-semibold">Channel overview</h2>
-          <p className="text-sm text-muted-foreground">A side-by-side view of the channels selected in your brand profile.</p>
+          <p className="text-sm text-muted-foreground">A side-by-side view of platforms selected in your profile and saved calendar posts.</p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Channel summaries">
           {channelSummaries.map(({ platform, totals: channelTotals }) => (

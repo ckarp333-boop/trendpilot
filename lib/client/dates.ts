@@ -40,7 +40,19 @@ export function suggestedDate(postingWindow: string, today: Date = new Date()): 
   return toISODate(addDays(today, Math.min(...diffs)));
 }
 
-const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const WEEKDAYS = [
+  { name: "Sunday", index: 0, pattern: /\b(?:sun|sunday)\b/i },
+  { name: "Monday", index: 1, pattern: /\b(?:mon|monday)\b/i },
+  { name: "Tuesday", index: 2, pattern: /\b(?:tue|tues|tuesday)\b/i },
+  { name: "Wednesday", index: 3, pattern: /\b(?:wed|wednesday)\b/i },
+  { name: "Thursday", index: 4, pattern: /\b(?:thu|thur|thurs|thursday)\b/i },
+  { name: "Friday", index: 5, pattern: /\b(?:fri|friday)\b/i },
+  { name: "Saturday", index: 6, pattern: /\b(?:sat|saturday)\b/i },
+] as const;
+
+function weekdaysIn(text: string) {
+  return WEEKDAYS.filter(({ pattern }) => pattern.test(text));
+}
 
 /** Non-blocking checks for stale timing or product claims before a post is approved. */
 export function scheduleWarnings(postingWindow: string, scheduledDate: string, caption: string): string[] {
@@ -50,25 +62,22 @@ export function scheduleWarnings(postingWindow: string, scheduledDate: string, c
     if (scheduledDate < toISODate(new Date())) {
       warnings.push("The selected date is in the past. Confirm this is intentional before saving.");
     }
-    const window = postingWindow.toLowerCase();
-    const windowDay = WEEKDAY_NAMES.findIndex((day) =>
-      new RegExp(`\\b(?:${day}|${day.slice(0, 3)})\\b`, "i").test(window),
-    );
-    if (windowDay >= 0 && date.getDay() !== windowDay) {
-      warnings.push(`The posting window names ${WEEKDAY_NAMES[windowDay]}, but the selected date is ${WEEKDAY_NAMES[date.getDay()]}.`);
+    const windowDays = weekdaysIn(postingWindow);
+    if (windowDays.length > 0 && !windowDays.some(({ index }) => date.getDay() === index)) {
+      const namedDays = windowDays.map(({ name }) => name).join(" or ");
+      warnings.push(`The posting window names ${namedDays}, but the selected date is ${WEEKDAYS[date.getDay()].name}.`);
     }
-    const captionDay = WEEKDAY_NAMES.findIndex((day) =>
-      new RegExp(`\\b(?:${day}|${day.slice(0, 3)})\\b`, "i").test(caption),
-    );
-    if (captionDay >= 0 && date.getDay() !== captionDay) {
-      warnings.push(`The caption mentions ${WEEKDAY_NAMES[captionDay]}, but the selected date is ${WEEKDAY_NAMES[date.getDay()]}. Check the timing.`);
+    const explicitCaptionDay = caption.match(/\bthis\s+(?:sun|sunday|mon|monday|tue|tues|tuesday|wed|wednesday|thu|thur|thurs|thursday|fri|friday|sat|saturday)\b/i)?.[0];
+    const captionDay = explicitCaptionDay ? weekdaysIn(explicitCaptionDay.replace(/^this\s+/i, ""))[0] : undefined;
+    if (captionDay && date.getDay() !== captionDay.index) {
+      warnings.push(`The caption says this ${captionDay.name}, but the selected date is ${WEEKDAYS[date.getDay()].name}. Check the timing.`);
     }
   }
 
-  if (/\b(today|tomorrow|this morning|tonight|this weekend|this (?:sunday|monday|tuesday|wednesday|thursday|friday|saturday))\b/i.test(caption)) {
+  if (/\b(today|tomorrow|this morning|tonight|this weekend|this\s+(?:sun|sunday|mon|monday|tue|tues|tuesday|wed|wednesday|thu|thur|thurs|thursday|fri|friday|sat|saturday))\b/i.test(caption)) {
     warnings.push("The caption uses time-sensitive wording. Check that it still matches the scheduled date.");
   }
-  if (/\b(available|back|special|only|go fast|before (?:they|it's) gone|limited (?:batch|quantity))\b/i.test(caption)) {
+  if (/\b(?:back in stock|available (?:now|today|this week|until)|today only|limited (?:batch|quantity|edition)|going fast|before (?:they|it's) gone)\b/i.test(caption)) {
     warnings.push("The caption makes a product availability claim. Confirm the item and quantity will be available then.");
   }
   if (/\b(?:gluten[- ]?free|dairy[- ]?free|nut[- ]?free|allergen[- ]?free|celiac)\b/i.test(caption)) {

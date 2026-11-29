@@ -34,13 +34,13 @@ describe("dates", () => {
 
   it("warns when a selected date disagrees with the posting weekday", () => {
     expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-28", "Come by this weekend!")).toEqual([
-      "The posting window names friday, but the selected date is saturday.",
+      "The posting window names Friday, but the selected date is Saturday.",
       "The caption uses time-sensitive wording. Check that it still matches the scheduled date.",
     ]);
   });
 
   it("warns about product availability claims without blocking the calendar save", () => {
-    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Saturday buns are back; come early!")).toEqual([
+    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Saturday buns are back in stock; come early!")).toEqual([
       "The caption makes a product availability claim. Confirm the item and quantity will be available then.",
     ]);
   });
@@ -58,13 +58,13 @@ describe("dates", () => {
   });
 
   it("warns when the caption refers to a different weekday than the selected date", () => {
-    expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-27", "Our Saturday cinnamon buns are back!")).toContain(
-      "The caption mentions saturday, but the selected date is friday. Check the timing.",
+    expect(scheduleWarnings("Friday 5:00-7:00 PM", "2026-11-27", "Try this Saturday's cinnamon buns! ")).toContain(
+      "The caption says this Saturday, but the selected date is Friday. Check the timing.",
     );
   });
 
   it("does not warn when the weekday matches and the caption is evergreen", () => {
-    expect(scheduleWarnings("Saturday 8:00-10:00 AM", "2026-11-28", "Settle in with a coffee and a cozy corner.")).toEqual([]);
+    expect(scheduleWarnings("Sat or Sun 8:00-10:00 AM", "2026-11-28", "Soak up the sun with a coffee and a cozy corner.")).toEqual([]);
   });
 
   it("formats elapsed time for speed-to-market", () => {

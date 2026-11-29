@@ -49,6 +49,7 @@
   --foreground: oklch(0.23 0.025 45);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.23 0.025 45);
+  --card-muted-foreground: color-mix(in oklch, var(--card-foreground) 80%, var(--card));
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.23 0.025 45);
   --primary: oklch(0.52 0.135 45);
@@ -79,6 +80,7 @@
     --foreground: oklch(0.95 0.01 75);
     --card: oklch(0.215 0.014 50);
     --card-foreground: oklch(0.95 0.01 75);
+    --card-muted-foreground: color-mix(in oklch, var(--card-foreground) 80%, var(--card));
     --popover: oklch(0.215 0.014 50);
     --popover-foreground: oklch(0.95 0.01 75);
     --primary: oklch(0.74 0.12 58);
@@ -101,6 +103,14 @@
     --warning-foreground: oklch(0.9 0.08 80);
     --brand-soft: oklch(0.3 0.04 55);
   }
+}
+
+/* Keep secondary text readable when a user chooses a very dark or light panel color. */
+.bg-card .text-muted-foreground,
+.bg-card.text-muted-foreground,
+.bg-popover .text-muted-foreground,
+.bg-popover.text-muted-foreground {
+  color: var(--card-muted-foreground, var(--muted-foreground));
 }
 
 @layer base {
