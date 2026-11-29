@@ -167,7 +167,8 @@ they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:sa
 
 - **206 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings and appearance preferences.
 - **14 end-to-end tests** (Playwright) passed on the project Mac. They cover the full **profile → trend → generate → save → calendar** flow with live AI disabled, plus response headers, a 375px viewport, invalid metrics, calendar editing, profile validation and direct trend navigation.
-- **Security checks:** `npm audit --audit-level=moderate` reported 0 vulnerabilities. Local production responses include the configured security headers; malformed `/api/trends` JSON returns 400. These local checks do not confirm Vercel's deployed headers or deployment settings.
+- **Security QA updates:** security remediation was merged into team `main` at `013c2aa`. It added baseline response headers, hardened profile and metrics validation, improved calendar warnings and saved-post editing, and made malformed `/api/trends` JSON return `400`. The changes have unit and browser-test coverage; no paid AI calls were made. Detailed evidence is in [the security QA report](docs/test-evidence/security-qa-remediation-2026-11-28.md).
+- **Security checks:** `npm audit --audit-level=moderate` reported 0 vulnerabilities. Local production checks confirmed the configured headers and a `400` response to malformed JSON. A Vercel spot check on 2026-11-28 found the deployed homepage returned the configured headers plus `Access-Control-Allow-Origin: *`; `OPTIONS /api/trends` returned `204` without that CORS header. The source still needs investigation in Vercel/CDN configuration.
 - **Live LLM runs:** the safety filter kept 12 of 38 trending videos and caught **both prompt-injection probes**. Fit scores ranged from 8 to 62.
 
 The latest local verification also passed lint and the production build. Full details, including QA limitations, are in
@@ -188,7 +189,7 @@ and the [test evidence index](docs/test-evidence/README.md).
 - **Browser-only storage:** the profile, appearance preferences, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them. Uploaded logos stay in the browser and are limited to PNG, JPEG or WebP images up to 1 MB.
 - **Metrics are owner-entered;** there's no connection to Instagram, TikTok or Facebook analytics.
 - **Edited profiles have no cached AI results.** Fresh scores and ideas require a deliberate server-side live-AI configuration and may incur API cost. No paid calls are required for the cached demo.
-- **Security headers:** the app sets a baseline Content Security Policy and standard browser security headers. The CSP allows inline scripts and styles for Next.js hydration and the current UI; this is not a nonce-based strict CSP. Verify deployed responses after Vercel configuration changes.
+- **Security headers and CORS:** the app sets a baseline Content Security Policy and standard browser security headers. The CSP allows inline scripts and styles for Next.js hydration and the current UI; this is not a nonce-based strict CSP. A deployed homepage spot check also returned `Access-Control-Allow-Origin: *`, although the local application does not set it and the tested API preflight did not return it. Its Vercel/CDN source and effect need follow-up.
 - **Theme follows the system setting** (light or dark) by default. Users can customize button, background, panel, form-field and font colors, plus font family; the page adjusts text and panels for contrast unless the user picks a font color.
 
 ## Data sourcing disclaimer
@@ -212,7 +213,7 @@ documentation included shared contributions.
 
 | Team member | Project role | Contributions |
 |---|---|---|
-| Christopher Henry | Software Development & QA | Tested and refined the foundational application with Conor and Jett. Then partnered with Conor to correct issues, iterate on the application, improve it, and test the final product. |
+| Christopher Henry | Primary Feature Developer, QA & Security Remediation | Led the post-foundation feature builds and enhancements merged into team `main`: appearance customization, paid-AI and scheduling safeguards, and security QA remediation. Tested and refined the foundational application with Conor and Jett, then partnered with Conor on corrections, iteration, improvements, and final testing. |
 | Conor Karperien | Foundational Software Developer | Built the foundational code. Tested and refined it with Christopher and Jett, then partnered with Christopher on corrections, iteration, improvements, and final testing. |
 | Eric Pryor | Product Demo & Communications | Partnered with Jett to produce the product demo video, LinkedIn write-up, and project documentation. |
 | Jett Tuchscherer | QA Testing & Product Communications | Tested and refined the application with Conor and Christopher. Partnered with Eric to produce the product demo video, LinkedIn write-up, and project documentation. |
