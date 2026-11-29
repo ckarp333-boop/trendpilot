@@ -38,6 +38,7 @@ export function CalendarWeek() {
 function Week() {
   const { entries, remove, markPosted, unmarkPosted, updateEntry } = useCalendar();
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [moved, setMoved] = useState<{ hook: string; date: string } | null>(null);
   const todayIso = toISODate(new Date());
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
   const weekIsos = new Set(days.map(toISODate));
@@ -141,7 +142,10 @@ function Week() {
                       onDelete={() => onDelete(e)}
                       onPosted={() => markPosted(e.id)}
                       onUnposted={() => unmarkPosted(e.id)}
-                      onSaveEdit={(date, concept) => updateEntry(e.id, { scheduledDate: date, concept })}
+                      onSaveEdit={(date, concept) => {
+                        updateEntry(e.id, { scheduledDate: date, concept });
+                        setMoved(weekIsos.has(date) ? null : { hook: concept.hook, date });
+                      }}
                     />
                   </li>
                 ))}
@@ -150,6 +154,25 @@ function Week() {
           );
         })}
       </ol>
+
+      {moved && (
+        <div role="status" className="flex flex-wrap items-center gap-2 rounded-xl bg-brand-soft px-4 py-2 text-sm">
+          <p>
+            Moved &ldquo;{moved.hook}&rdquo; to {formatDay(fromISODate(moved.date))}.
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="rounded-full"
+            onClick={() => {
+              setWeekStart(startOfWeek(fromISODate(moved.date)));
+              setMoved(null);
+            }}
+          >
+            Go to that week
+          </Button>
+        </div>
+      )}
 
       {otherWeeks.size > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -196,6 +219,25 @@ function EntryCard({
   const [editError, setEditError] = useState<string | null>(null);
   const warnings = scheduleWarnings(postingWindow, date, caption);
 
+  /** Load the saved values, so Cancel discards typing and Edit never shows a stale draft. */
+  function resetDraft() {
+    setDate(entry.scheduledDate);
+    setHook(c.hook);
+    setCaption(c.caption);
+    setVisualIdea(c.visualIdea);
+    setHashtags(c.hashtags.join(" "));
+    setPostingWindow(c.postingWindow);
+    setEditError(null);
+  }
+  function startEdit() {
+    resetDraft();
+    setEditing(true);
+  }
+  function cancelEdit() {
+    resetDraft();
+    setEditing(false);
+  }
+
   function saveEdit() {
     const parsed = SavedConceptSchema.safeParse({ ...c, hook, caption, visualIdea, hashtags: normaliseHashtags(hashtags), postingWindow });
     if (!parsed.success || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -228,9 +270,9 @@ function EntryCard({
           <label className="block space-y-1"><span>Visual idea</span><Textarea rows={3} value={visualIdea} onChange={(e) => setVisualIdea(e.target.value)} /></label>
           <label className="block space-y-1"><span>Hashtags</span><Input value={hashtags} onChange={(e) => setHashtags(e.target.value)} /></label>
           <label className="block space-y-1"><span>Posting window</span><Input value={postingWindow} onChange={(e) => setPostingWindow(e.target.value)} /></label>
-          {warnings.length > 0 && <ul className="list-disc space-y-1 pl-4 text-amber-800">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
+          {warnings.length > 0 && <ul className="list-disc space-y-1 rounded-md bg-warning-soft py-2 pr-3 pl-7 text-warning-foreground">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
           {editError && <p role="alert" className="text-destructive">{editError}</p>}
-          <div className="flex gap-2"><Button size="xs" onClick={saveEdit}>Save edit</Button><Button size="xs" variant="outline" onClick={() => setEditing(false)}>Cancel</Button></div>
+          <div className="flex gap-2"><Button size="xs" onClick={saveEdit}>Save edit</Button><Button size="xs" variant="outline" onClick={cancelEdit}>Cancel</Button></div>
         </div>
       ) : (
         <>
@@ -245,7 +287,7 @@ function EntryCard({
         </>
       )}
       <SourceLink url={entry.trendUrl} label="Trend source" />
-      {!editing && <Button size="xs" variant="outline" className="w-full" onClick={() => setEditing(true)}><Pencil aria-hidden className="size-3" /> Edit post</Button>}
+      {!editing && <Button size="xs" variant="outline" className="w-full" onClick={startEdit}><Pencil aria-hidden className="size-3" /> Edit post</Button>}
       {entry.postedAt ? (
         <p className="text-muted-foreground">
           Posted {formatDateTime(entry.postedAt)} · {elapsed(entry.trendCapturedAt, entry.postedAt)} after the trend was

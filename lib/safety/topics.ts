@@ -23,9 +23,10 @@ function singular(word: string): string {
 function verbStem(word: string): string | null {
   if (!/ing$/i.test(word) || word.length < 6) return null;
   let stem = word.slice(0, -3);
-  // running -> run; plumbing -> plumb
+  // shopping -> shop; plumbing -> plumb
   if (/(.)\1$/i.test(stem)) stem = stem.slice(0, -1);
-  return stem.length >= 3 ? stem : null;
+  // 3-letter stems ("bet", "run", "dat") match too many everyday words, so keep only longer ones.
+  return stem.length >= 4 ? stem : null;
 }
 
 export interface TopicKeyword {
