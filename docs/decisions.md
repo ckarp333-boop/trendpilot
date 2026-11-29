@@ -18,7 +18,8 @@ Scope and design decisions, newest last.
   Dec 3, 2026 instead of a broad but half-finished multi-platform tool.
 - **Out of scope:** other platforms, other industries, auto-posting, ads, analytics APIs, login,
   image/video generation. Stretch only after Stage 3: Supabase, X via xAI Grok, second industry,
-  scheduled scans.
+  scheduled scans. *(Later extended to include a social-analytics UI scaffold and synthetic demo
+  metrics only; live social connections remain out of scope.)*
 
 ## 2026-11-25 — No database for Stages 1–3
 - **Decision:** JSON files for trend data, localStorage for profile edits and the calendar.
@@ -150,8 +151,9 @@ Scope and design decisions, newest last.
 - **Calculated in code, not by the LLM,** and kept separate from the fit score. The fit score stays
   a pure "how well does this suit the bakery" judgement, the signals are transparent and
   unit-tested, and the cached AI results for the demo stay valid.
-- **Shown, not ranked by:** the list is still ordered by fit. Ranking or weighting by momentum is
-  left for later.
+- **Shown, not ranked by (initial behavior):** the list originally sorted only by fit. The 2026-11-29
+  dashboard update later added user-selectable sorting by views, velocity and engagement, alongside
+  fit; these signals remain separate from the fit score.
 - **Snapshot counts refreshed in place** (`npm run refresh:stats`): same 37 videos and the same
   titles and tags, new counts and capture time, so no AI caches needed rebuilding.
 - **Not added:** shares/reposts (not in the public API; only the owner's own channel analytics
@@ -169,3 +171,22 @@ Scope and design decisions, newest last.
   destructive colors remain reserved for their existing meanings.
 - **Logo and font scope:** logos are limited to PNG, JPEG or WebP files up to 1 MB. Font choices use
   the bundled Geist font or system fonts, so the browser makes no new font requests.
+
+## 2026-11-29 — Social analytics framework without live account connections
+- **YouTube remains the only live trend-discovery source.** The social framework includes YouTube, X,
+  Facebook, Instagram and TikTok so the product can show intended setup requirements and reporting
+  destinations, but no account OAuth, analytics retrieval, or token storage is implemented.
+- **Synthetic data is demonstration-only.** Metrics manual fetch can show fixed sample values across
+  the five platforms, with an explicit synthetic-data notice. It does not contact platforms or
+  overwrite owner-entered results. Optional dashboard examples for non-YouTube channels are also
+  labeled synthetic and cannot be used to generate posts.
+- **Keep secrets out of user inputs and unused configuration.** The setup page explains future
+  server-side credential requirements but has no secret-entry form. `.env.example` lists only
+  variables read by the current application.
+- **Dashboard ranking is selectable.** Users can sort the real YouTube trend list by brand fit,
+  views, velocity or engagement. The sort does not change fit scores or promote synthetic examples
+  into live trends.
+- **QA follow-up:** fixes keep the calendar browser fixture date-relative, make schedule warnings
+  more specific, derive channel summaries from configured destinations, and apply saved appearance
+  settings before hydration. Local verification passed 214 unit tests, lint, build and 14 end-to-end
+  tests; details are recorded in `docs/test-evidence/qa-bug-fixes-2026-11-29.md`.
