@@ -22,13 +22,20 @@ test("capture README screenshots", async ({ page }) => {
   // 2. Filtered out panel
   await page.getByText(/^Filtered out \(\d+\)/).click();
   const panel = page.getByRole("list", { name: "Filtered out trends" });
+  // Disable the sticky app header for this tall element capture so it doesn't
+  // appear over the middle of the filtered-out rows in the screenshot.
+  await page.addStyleTag({ content: "header.sticky { position: static !important; }" });
   await panel.scrollIntoViewIfNeeded();
   await page.locator("details").screenshot({ path: out("2-filtered-out") });
 
   // 3. Trend page with generated ideas
   await trends.first().getByRole("link").first().click();
   await page.getByRole("button", { name: "Generate 3 post ideas" }).click();
-  const ideas = page.getByRole("list", { name: "Post ideas" }).getByRole("listitem");
+  // Each idea card contains nested lists for reminders, so count the cards
+  // themselves instead of every list item inside the Post ideas list.
+  const ideas = page
+    .getByRole("list", { name: "Post ideas" })
+    .getByRole("article", { name: /^Post idea \d+$/ });
   await expect(ideas).toHaveCount(3);
   await page.screenshot({ path: out("3-trend-ideas"), fullPage: true });
 
