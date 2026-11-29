@@ -1,8 +1,10 @@
 # Test evidence
 
-The latest local regression run on 2026-11-29 passed **214 unit tests, 14 end-to-end tests, lint,
+The latest local regression run on 2026-11-29 passed **217 unit tests, 16 end-to-end tests, lint,
 and the production build**. This records the state after social-channel restoration, dashboard
-sorting/synthetic examples, and the five QA fixes. Live LLM runs and older test counts below are
+sorting/synthetic examples, the five QA fixes in PR #21, and the remaining QA fixes in PR #23
+(topic-keyword stems, calendar edit cancel and move message, reminder colour in dark mode, stored
+demo-metric dates, and one cached concept sentence). Live LLM runs and older test counts below are
 historical evidence from earlier checkpoints.
 
 | Evidence | What it shows | Result |
