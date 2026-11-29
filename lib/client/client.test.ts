@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { CalendarEntrySchema, normaliseHashtags } from "./calendar-store";
 import { addDays, elapsed, formatDay, scheduleWarnings, startOfWeek, suggestedDate, toISODate } from "./dates";
@@ -6,6 +6,12 @@ import { createLocalStore } from "./local-store";
 
 describe("dates", () => {
   const wed = new Date(2026, 10, 25); // Wed Nov 25 2026
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 20));
+  });
+  afterEach(() => vi.useRealTimers());
 
   it("starts weeks on Monday", () => {
     expect(toISODate(startOfWeek(wed))).toBe("2026-11-23");

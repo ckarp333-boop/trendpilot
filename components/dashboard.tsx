@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CalendarClock, Filter, Radar, ShieldCheck, ShieldOff, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, CalendarClock, Filter, Link2, Radar, ShieldCheck, ShieldOff, Sparkles, Trophy } from "lucide-react";
 import { Disclaimer } from "@/components/disclaimer";
 import { PageHeader } from "@/components/page-header";
 import {
@@ -32,6 +32,11 @@ export function Dashboard() {
         icon={Radar}
         title="DASHBOARD"
         description={`Safe trending topics for ${state.status === "ready" ? state.data.businessName : profile.businessName}, ranked by how naturally they fit your brand.`}
+        actions={
+          <Link href="/connections" className={buttonVariants({ variant: "outline" })}>
+            <Link2 aria-hidden /> Manage channels
+          </Link>
+        }
       />
 
       {state.status === "ready" && <StatTiles data={state.data} />}

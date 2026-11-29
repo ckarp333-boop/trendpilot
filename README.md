@@ -21,8 +21,10 @@ relevant. Jumping on the wrong trend (a tragedy, a political story) can damage a
 overnight. TrendPilot does the watching, filtering and first draft; the owner stays in control of
 what gets posted.
 
-On instructor advice, we narrowed the scope to **one platform (YouTube), one industry (a local
-bakery/cafe) and safe trends only** (see [docs/decisions.md](docs/decisions.md)).
+On instructor advice, we narrowed trend discovery to **YouTube**, one industry (a local bakery/cafe)
+and safe trends only (see [docs/decisions.md](docs/decisions.md)). Post ideas can target the
+channels a business lists in its profile; the connection framework currently covers Facebook,
+Instagram and TikTok as future analytics destinations.
 
 ## Features
 
@@ -35,7 +37,9 @@ bakery/cafe) and safe trends only** (see [docs/decisions.md](docs/decisions.md))
 | **Post ideas** | Pick a trend to get **3 original post concepts**: hook, caption, visual idea, hashtags, platform and posting window. Every field is editable. |
 | **Human approval** | Nothing is posted automatically. "Approve & save to calendar" is the only way a post moves forward. |
 | **Content calendar** | Week view of approved posts. Edit or delete a saved post, or **Mark posted** to record speed to market. Scheduling reminders flag past dates, repeated trend/date pairs, weekday mismatches, and time-sensitive, availability, or allergen claims. |
-| **Value metrics** | Toggle the metrics you care about (speed to market, time saved, attention, engagement, clicks), enter results per post, and see totals plus a one-line value statement. |
+| **Social connections** | Review the Facebook Page, Instagram Professional, and TikTok connection setup requirements and planned read-only insights. OAuth is not active; the page does not request or store credentials. |
+| **Value metrics** | Filter by posting channel, compare channel summaries, and enter per-post results. A separate manual-fetch tab demonstrates cross-channel aggregation with clearly labeled synthetic numbers. |
+| **API & token setup** | Lists future server-side credential names and account authorization requirements. It does not accept secrets; provider connections are not implemented. |
 | **Works offline for demos** | Runs from a saved YouTube snapshot and cached AI results, so the presentation doesn't depend on any API being reachable. |
 
 ## Screenshots
@@ -61,6 +65,8 @@ flowchart LR
     D[Dashboard]
     T[Trend page]
     C[Calendar + metrics<br/>localStorage]
+    X[Connections scaffold<br/>no OAuth yet]
+    K[API setup guidance<br/>no secret entry]
   end
 
   subgraph "Next.js server (route handlers)"
@@ -184,9 +190,12 @@ and the [test evidence index](docs/test-evidence/README.md).
 - **Live AI is opt-in and may incur charges.** `ALLOW_LIVE_AI` defaults to `false` and is checked
   on the server for every Anthropic request. With it off, cached demo results still work; profiles
   without cached results show that fresh results are unavailable. The fictional Rise & Grind demo profile has saved examples; edited profiles do not have matching saved scores or post ideas.
-- **One industry, one platform:** prompts and the demo profile are tuned for a bakery/cafe and YouTube trends.
+- **Narrow discovery scope:** trend prompts and the demo profile are tuned for a bakery/cafe and YouTube trends. Post destinations are profile-configurable; the connection framework lists Facebook, Instagram and TikTok.
 - **Browser-only storage:** the profile, appearance preferences, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them. Uploaded logos stay in the browser and are limited to PNG, JPEG or WebP images up to 1 MB.
-- **Metrics are owner-entered;** there's no connection to Instagram, TikTok or Facebook analytics.
+- **Social account linking is a framework only:** the Connections page documents setup needs for Facebook Pages, Instagram Professional accounts and TikTok, but OAuth, developer app approval, API retrieval, and account-token storage are not implemented. Connect buttons remain disabled. No platform account credentials are requested or stored.
+- **Manual fetch is synthetic:** the Metrics page can demonstrate an aggregate refresh across Facebook, Instagram and TikTok using fixed sample data. It is labeled synthetic and does not overwrite manual values or contact the platforms.
+- **API setup is guidance only:** `.env.example` lists future Meta and TikTok server-side developer credential names, but the current app does not read them. The setup page intentionally has no secret-entry form. Account tokens must be obtained through OAuth and stored server-side after authentication and a secure persistence layer exist.
+- **Metrics are owner-entered:** the Metrics page filters and summarizes results by post destination, but keeps those values in this browser. Live platform analytics require approved platform apps and permissions, a server-side authorization flow, and secure persistent token storage; those results are not currently fetched.
 - **Edited profiles have no cached AI results.** Fresh scores and ideas require a deliberate server-side live-AI configuration and may incur API cost. No paid calls are required for the cached demo.
 - **Security headers:** the app sets a baseline Content Security Policy and standard browser security headers. The CSP allows inline scripts and styles for Next.js hydration and the current UI; this is not a nonce-based strict CSP. Verify deployed responses after Vercel configuration changes.
 - **Theme follows the system setting** (light or dark) by default. Users can customize button, background, panel, form-field and font colors, plus font family; the page adjusts text and panels for contrast unless the user picks a font color.
@@ -212,7 +221,7 @@ documentation included shared contributions.
 
 | Team member | Project role | Contributions |
 |---|---|---|
-| Christopher Henry | Software Development & QA | Tested and refined the foundational application with Conor and Jett. Then partnered with Conor to correct issues, iterate on the application, improve it, and test the final product. |
+| Christopher Henry | Primary Feature Developer & QA | Led primary feature development, including UI customization, paid-AI safeguards, scheduling checks, and security QA improvements. Tested and refined the foundational application with Conor and Jett, then partnered with Conor to correct issues, iterate, improve, and test the final product. |
 | Conor Karperien | Foundational Software Developer | Built the foundational code. Tested and refined it with Christopher and Jett, then partnered with Christopher on corrections, iteration, improvements, and final testing. |
 | Eric Pryor | Product Demo & Communications | Partnered with Jett to produce the product demo video, LinkedIn write-up, and project documentation. |
 | Jett Tuchscherer | QA Testing & Product Communications | Tested and refined the application with Conor and Christopher. Partnered with Eric to produce the product demo video, LinkedIn write-up, and project documentation. |
