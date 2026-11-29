@@ -7,6 +7,7 @@ The latest security QA work and its test limits are recorded in
 | Evidence | What it shows | Result |
 |---|---|---|
 | [security-qa-remediation-2026-11-28.md](security-qa-remediation-2026-11-28.md) | Response headers, request validation, profile errors, scheduling, metrics, topic matching, mobile navigation and local security checks | **206 unit tests and 14 end-to-end tests passed**; lint, build and npm audit passed |
+| [security-follow-up-2026-11-29.md](security-follow-up-2026-11-29.md) | Current deployed CORS responses, malformed API request handling, dependency audit and outstanding public-route controls | Homepage returns wildcard CORS; tested API responses do not. App-level authentication and rate limiting are not implemented. |
 | [social-channel-restoration-2026-11-29.md](social-channel-restoration-2026-11-29.md) | Restored YouTube and X in the social connection and synthetic metrics framework | **209 unit tests and 14 end-to-end tests passed**; lint and build passed |
 | [dashboard-sort-and-synthetic-mode-2026-11-29.md](dashboard-sort-and-synthetic-mode-2026-11-29.md) | Dashboard source notice, optional synthetic examples, sorting and post-ideas navigation | **214 unit tests and 14 end-to-end tests passed**; lint and build passed |
 | [ui-customization-2026-11-28.md](ui-customization-2026-11-28.md) | Prior branch baseline: appearance feature, unit and end-to-end tests, lint and production build | **198 unit tests and 8 end-to-end tests passed**; lint and build passed |
