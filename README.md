@@ -22,9 +22,10 @@ overnight. TrendPilot does the watching, filtering and first draft; the owner st
 what gets posted.
 
 On instructor advice, we narrowed trend discovery to **YouTube**, one industry (a local bakery/cafe)
-and safe trends only (see [docs/decisions.md](docs/decisions.md)). Post ideas can target the
-channels a business lists in its profile; the connection framework currently covers Facebook,
-Instagram and TikTok as future analytics destinations.
+and safe trends only (see [docs/decisions.md](docs/decisions.md)). YouTube remains the source for
+trend discovery. Post ideas can target the channels a business lists in its profile; the connection
+framework includes YouTube and X alongside Facebook, Instagram and TikTok as future analytics
+destinations.
 
 ## Features
 
@@ -37,8 +38,8 @@ Instagram and TikTok as future analytics destinations.
 | **Post ideas** | Pick a trend to get **3 original post concepts**: hook, caption, visual idea, hashtags, platform and posting window. Every field is editable. |
 | **Human approval** | Nothing is posted automatically. "Approve & save to calendar" is the only way a post moves forward. |
 | **Content calendar** | Week view of approved posts. Edit or delete a saved post, or **Mark posted** to record speed to market. Scheduling reminders flag past dates, repeated trend/date pairs, weekday mismatches, and time-sensitive, availability, or allergen claims. |
-| **Social connections** | Review the Facebook Page, Instagram Professional, and TikTok connection setup requirements and planned read-only insights. OAuth is not active; the page does not request or store credentials. |
-| **Value metrics** | Filter by posting channel, compare channel summaries, and enter per-post results. A separate manual-fetch tab demonstrates cross-channel aggregation with clearly labeled synthetic numbers. |
+| **Social connections** | Review the YouTube, X, Facebook Page, Instagram Professional, and TikTok connection setup requirements and planned read-only insights. OAuth is not active; the page does not request or store credentials. |
+| **Value metrics** | Filter by posting channel, compare channel summaries, and enter per-post results. A separate manual-fetch tab demonstrates cross-channel aggregation across YouTube, X, Facebook, Instagram and TikTok with clearly labeled synthetic numbers. |
 | **API & token setup** | Lists future server-side credential names and account authorization requirements. It does not accept secrets; provider connections are not implemented. |
 | **Works offline for demos** | Runs from a saved YouTube snapshot and cached AI results, so the presentation doesn't depend on any API being reachable. |
 
@@ -171,8 +172,8 @@ they also need `ANTHROPIC_API_KEY`. After refreshing the snapshot, run `cache:sa
 
 ## Test evidence
 
-- **206 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings and appearance preferences.
-- **14 end-to-end tests** (Playwright) passed on the project Mac. They cover the full **profile → trend → generate → save → calendar** flow with live AI disabled, plus response headers, a 375px viewport, invalid metrics, calendar editing, profile validation and direct trend navigation.
+- **209 unit tests** (Vitest): safety layers, engagement signals, prompt injection, schema validation, retries and timeouts with a mocked LLM, API error handling, snapshot loading, strict metrics validation, the live-AI guard, scheduling warnings, appearance preferences, and YouTube/X channel preservation.
+- **14 end-to-end tests** (Playwright) passed on the project Mac after the channel-preservation follow-up. They cover the full **profile → trend → generate → save → calendar** flow with live AI disabled, plus response headers, a 375px viewport, invalid metrics, calendar editing, profile validation and direct trend navigation. Channel restoration is additionally covered by unit tests.
 - **Security QA updates:** security remediation was merged into team `main` at `013c2aa`. It added baseline response headers, hardened profile and metrics validation, improved calendar warnings and saved-post editing, and made malformed `/api/trends` JSON return `400`. The changes have unit and browser-test coverage; no paid AI calls were made. Detailed evidence is in [the security QA report](docs/test-evidence/security-qa-remediation-2026-11-28.md).
 - **Security checks:** `npm audit --audit-level=moderate` reported 0 vulnerabilities. Local production checks confirmed the configured headers and a `400` response to malformed JSON. A Vercel spot check on 2026-11-28 found the deployed homepage returned the configured headers plus `Access-Control-Allow-Origin: *`; `OPTIONS /api/trends` returned `204` without that CORS header. The source still needs investigation in Vercel/CDN configuration.
 - **Live LLM runs:** the safety filter kept 12 of 38 trending videos and caught **both prompt-injection probes**. Fit scores ranged from 8 to 62.
@@ -191,11 +192,11 @@ and the [test evidence index](docs/test-evidence/README.md).
 - **Live AI is opt-in and may incur charges.** `ALLOW_LIVE_AI` defaults to `false` and is checked
   on the server for every Anthropic request. With it off, cached demo results still work; profiles
   without cached results show that fresh results are unavailable. The fictional Rise & Grind demo profile has saved examples; edited profiles do not have matching saved scores or post ideas.
-- **Narrow discovery scope:** trend prompts and the demo profile are tuned for a bakery/cafe and YouTube trends. Post destinations are profile-configurable; the connection framework lists Facebook, Instagram and TikTok.
+- **Narrow discovery scope:** trend prompts and the demo profile are tuned for a bakery/cafe and YouTube trends. Post destinations are profile-configurable; the connection framework lists YouTube, X, Facebook, Instagram and TikTok.
 - **Browser-only storage:** the profile, appearance preferences, calendar and metrics live in this browser's localStorage. There's no login, no sync between devices, and clearing site data erases them. Uploaded logos stay in the browser and are limited to PNG, JPEG or WebP images up to 1 MB.
-- **Social account linking is a framework only:** the Connections page documents setup needs for Facebook Pages, Instagram Professional accounts and TikTok, but OAuth, developer app approval, API retrieval, and account-token storage are not implemented. Connect buttons remain disabled. No platform account credentials are requested or stored.
-- **Manual fetch is synthetic:** the Metrics page can demonstrate an aggregate refresh across Facebook, Instagram and TikTok using fixed sample data. It is labeled synthetic and does not overwrite manual values or contact the platforms.
-- **API setup is guidance only:** `.env.example` lists future Meta and TikTok server-side developer credential names, but the current app does not read them. The setup page intentionally has no secret-entry form. Account tokens must be obtained through OAuth and stored server-side after authentication and a secure persistence layer exist.
+- **Social account linking is a framework only:** the Connections page documents setup needs for YouTube, X, Facebook Pages, Instagram Professional accounts and TikTok, but OAuth, developer app approval, API retrieval, and account-token storage are not implemented. Connect buttons remain disabled. No platform account credentials are requested or stored.
+- **Manual fetch is synthetic:** the Metrics page can demonstrate an aggregate refresh across YouTube, X, Facebook, Instagram and TikTok using fixed sample data. It is labeled synthetic and does not overwrite manual values or contact the platforms.
+- **API setup is guidance only:** `.env.example` lists future YouTube Analytics, X, Meta and TikTok server-side developer credential names, but the current app does not read them. The existing `YOUTUBE_API_KEY` is only for public trend discovery. The setup page intentionally has no secret-entry form. Account tokens must be obtained through OAuth and stored server-side after authentication and a secure persistence layer exist.
 - **Metrics are owner-entered:** the Metrics page filters and summarizes results by post destination, but keeps those values in this browser. Live platform analytics require approved platform apps and permissions, a server-side authorization flow, and secure persistent token storage; those results are not currently fetched.
 - **Edited profiles have no cached AI results.** Fresh scores and ideas require a deliberate server-side live-AI configuration and may incur API cost. No paid calls are required for the cached demo.
 - **Security headers and CORS:** the app sets a baseline Content Security Policy and standard browser security headers. The CSP allows inline scripts and styles for Next.js hydration and the current UI; this is not a nonce-based strict CSP. A deployed homepage spot check also returned `Access-Control-Allow-Origin: *`, although the local application does not set it and the tested API preflight did not return it. Its Vercel/CDN source and effect need follow-up.

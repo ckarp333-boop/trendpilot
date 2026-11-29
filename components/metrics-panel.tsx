@@ -33,6 +33,7 @@ import {
 import { useMetrics } from "@/lib/client/metrics-store";
 import { useProfile } from "@/lib/client/profile-store";
 import { useSyntheticMetrics } from "@/lib/client/social-metrics-store";
+import { SOCIAL_PLATFORMS, type SocialPlatformId } from "@/lib/social/platforms";
 import { Button } from "@/components/ui/button";
 
 const nf = new Intl.NumberFormat("en-CA");
@@ -67,7 +68,11 @@ function Metrics() {
   const { result: syntheticFetch, fetch: fetchDemoMetrics, clear: clearDemoMetrics } = useSyntheticMetrics();
   const [platformFilter, setPlatformFilter] = useState("all");
   const [view, setView] = useState<"overview" | "fetch">("overview");
-  const platforms = Array.from(new Set([...profile.postingPlatforms, ...entries.map((entry) => entry.concept.platform)]))
+  const platforms = Array.from(new Set([
+    ...SOCIAL_PLATFORMS.map(({ name }) => name),
+    ...profile.postingPlatforms,
+    ...entries.map((entry) => entry.concept.platform),
+  ]))
     .map((platform) => platform.trim())
     .filter(Boolean)
     .sort((a, b) => a.localeCompare(b));
@@ -289,7 +294,13 @@ function SyntheticFetchPanel({ result, onFetch, onClear }: { result: ReturnType<
     }),
     { posts: 0, attention: 0, interactions: 0, clicks: 0 },
   );
-  const platformNames = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok" } as const;
+  const platformNames: Record<SocialPlatformId, string> = {
+    youtube: "YouTube",
+    x: "X",
+    facebook: "Facebook",
+    instagram: "Instagram",
+    tiktok: "TikTok",
+  };
 
   return (
     <section className="space-y-5 rounded-2xl border bg-card p-5 shadow-xs" aria-labelledby="manual-fetch-heading">
@@ -297,7 +308,7 @@ function SyntheticFetchPanel({ result, onFetch, onClear }: { result: ReturnType<
         <div className="space-y-1">
           <h2 id="manual-fetch-heading" className="text-lg font-semibold">Manual demo fetch</h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            This simulates one user-requested refresh and aggregates example results across three channels. The numbers are invented for demonstration; they are not from Facebook, Instagram, or TikTok.
+            This simulates one user-requested refresh and aggregates example results across YouTube, X, Facebook, Instagram, and TikTok. The numbers are invented for demonstration and are not fetched from any platform.
           </p>
         </div>
         <div className="flex gap-2">

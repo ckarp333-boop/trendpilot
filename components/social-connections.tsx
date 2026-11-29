@@ -3,15 +3,23 @@ import { ArrowRight, Check, LockKeyhole, Share2, ShieldCheck } from "lucide-reac
 import { PageHeader } from "@/components/page-header";
 import { SocialConnectionTabs } from "@/components/social-connection-tabs";
 import { buttonVariants } from "@/components/ui/button";
-import { SOCIAL_PLATFORMS } from "@/lib/social/platforms";
+import { SOCIAL_PLATFORMS, type SocialPlatformId } from "@/lib/social/platforms";
 
-const platformStyles = {
+const platformStyles: Record<SocialPlatformId, string> = {
+  youtube: "bg-red-600 text-white",
+  x: "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950",
   facebook: "bg-blue-600 text-white",
   instagram: "bg-gradient-to-br from-fuchsia-600 via-pink-600 to-amber-500 text-white",
   tiktok: "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950",
-} as const;
+};
 
-const platformMark = { facebook: "f", instagram: "◎", tiktok: "♪" } as const;
+const platformMark: Record<SocialPlatformId, string> = {
+  youtube: "▶",
+  x: "𝕏",
+  facebook: "f",
+  instagram: "◎",
+  tiktok: "♪",
+};
 
 export function SocialConnections() {
   return (
@@ -44,7 +52,7 @@ export function SocialConnections() {
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SOCIAL_PLATFORMS.map((platform) => (
           <article key={platform.id} className="flex h-full flex-col gap-5 rounded-2xl border bg-card p-5 shadow-xs">
             <div className="flex items-start justify-between gap-3">
