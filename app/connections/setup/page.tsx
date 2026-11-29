@@ -75,9 +75,9 @@ export default function SocialSetupPage() {
             <h2 id="account-token-heading" className="font-semibold">Account access tokens</h2>
           </div>
           <p className="text-sm text-muted-foreground">
-            A business owner should authorize their own Page or professional account through the platform&apos;s login flow. TrendPilot
-            should receive tokens server-side, store them securely, refresh them when required, and let the owner disconnect. Users
-            should not copy personal tokens into a form.
+            A business owner should authorize their own YouTube channel, X account, Page, professional account, or TikTok account through
+            the platform&apos;s login flow. TrendPilot should receive tokens server-side, store them securely, refresh them when required,
+            and let the owner disconnect. Users should not copy personal tokens into a form.
           </p>
         </article>
         <article className="space-y-3 rounded-2xl border bg-card p-5">

@@ -1,4 +1,4 @@
-export type SocialPlatformId = "facebook" | "instagram" | "tiktok";
+export type SocialPlatformId = "youtube" | "x" | "facebook" | "instagram" | "tiktok";
 
 export interface SocialPlatformDefinition {
   id: SocialPlatformId;
@@ -14,6 +14,28 @@ export interface SocialPlatformDefinition {
 
 /** Read-only account analytics targets for the connection framework. */
 export const SOCIAL_PLATFORMS: readonly SocialPlatformDefinition[] = [
+  {
+    id: "youtube",
+    name: "YouTube",
+    accountType: "YouTube channel",
+    description: "Keep the channel that powers TrendPilot's trend discovery in the cross-channel reporting plan.",
+    plannedMetrics: ["Video views", "Likes and comments", "Shares", "Subscribers gained"],
+    setupNotes: ["Google Cloud project", "YouTube Analytics API", "Channel owner OAuth authorization"],
+    developerApp: "Google OAuth app for YouTube Analytics",
+    serverVariables: ["YOUTUBE_ANALYTICS_CLIENT_ID", "YOUTUBE_ANALYTICS_CLIENT_SECRET"],
+    credentialNote: "The existing YOUTUBE_API_KEY is only for public trend discovery. Channel analytics require a separate owner-authorized OAuth flow.",
+  },
+  {
+    id: "x",
+    name: "X",
+    accountType: "Authorized X account",
+    description: "Include post and account performance from X in the same business reporting view.",
+    plannedMetrics: ["Post impressions", "Likes and replies", "Reposts and bookmarks", "Profile visits"],
+    setupNotes: ["X developer app", "API access for the required endpoints", "User OAuth authorization and approved scopes"],
+    developerApp: "X developer app",
+    serverVariables: ["X_CLIENT_ID", "X_CLIENT_SECRET"],
+    credentialNote: "API access and available metrics depend on X's current product access and approved scopes. Credentials remain placeholders until secure OAuth storage is implemented.",
+  },
   {
     id: "facebook",
     name: "Facebook",
