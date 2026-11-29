@@ -228,7 +228,7 @@ function EntryCard({
           <label className="block space-y-1"><span>Visual idea</span><Textarea rows={3} value={visualIdea} onChange={(e) => setVisualIdea(e.target.value)} /></label>
           <label className="block space-y-1"><span>Hashtags</span><Input value={hashtags} onChange={(e) => setHashtags(e.target.value)} /></label>
           <label className="block space-y-1"><span>Posting window</span><Input value={postingWindow} onChange={(e) => setPostingWindow(e.target.value)} /></label>
-          {warnings.length > 0 && <ul className="list-disc space-y-1 pl-4 text-amber-800">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
+          {warnings.length > 0 && <ul className="list-disc space-y-1 rounded-md bg-warning-soft py-2 pr-3 pl-7 text-warning-foreground">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
           {editError && <p role="alert" className="text-destructive">{editError}</p>}
           <div className="flex gap-2"><Button size="xs" onClick={saveEdit}>Save edit</Button><Button size="xs" variant="outline" onClick={() => setEditing(false)}>Cancel</Button></div>
         </div>
