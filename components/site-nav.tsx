@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { CalendarDays, ChartNoAxesColumn, LayoutDashboard, Palette, Store } from "lucide-react";
+import { CalendarDays, ChartNoAxesColumn, LayoutDashboard, Palette, Share2, Store } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { NavLink } from "./nav-link";
 import { ProfileChip } from "./profile-chip";
@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { href: "/profile", label: "Profile", icon: Store },
   { href: "/appearance", label: "Customize", icon: Palette },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
+  { href: "/connections", label: "Connections", icon: Share2 },
   { href: "/metrics", label: "Metrics", icon: ChartNoAxesColumn },
 ] as const;
 
