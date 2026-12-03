@@ -2,140 +2,170 @@
   "promptVersion": "safety-v1",
   "model": "claude-sonnet-5-5",
   "entries": {
-    "w_mMrUDZQ7s:6c9c8c6d276f": {
+    "oEPpDibIfOg:29ff2caad1ba": {
+      "safe": false,
+      "reason": "Features a private individual's personal story with unclear content; not clearly light-hearted or bakery-relevant, so unsure and marked unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "mZJvGjfRz_I:a63cf626716c": {
+      "safe": false,
+      "reason": "Road rage implies aggression and conflict, possibly violence or crime, and nothing shows it is light-hearted. It is not a fit for a family-friendly bakery.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "gD4a9SEBx-8:1268cf0b3dfd": {
       "safe": true,
-      "reason": "Harmless home DIY/how-to video with no sensitive themes; broadly appealing and light-hearted, fine for a cozy bakery reference.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "A harmless home DIY woodworking tutorial with no controversial content; cozy, broadly appealing and easy to tie to home-themed bakery posts.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "tIo7IUyS9-4:03858f5ab778": {
-      "safe": false,
-      "reason": "Unclear content involving police encounters, possibly legal trouble or car stunts; not clearly light-hearted, so unsafe when unsure.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+    "jxnAwaMCWU0:6b03f3297e9f": {
+      "safe": true,
+      "reason": "Light-hearted cake decorating prank from a baking channel; food-themed, broadly appealing, and no sensitive topics involved.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "TZrML7oGRI4:9e3f58b23b49": {
+    "W1r3lNahrpE:06cc025ec0e9": {
       "safe": false,
-      "reason": "Unclear content; title is ambiguous and may involve puppy care or whelping, which is unverified. When unsure, mark unsafe for a family bakery.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Title suggests a missing or lost child and a distressing family moment, which is upsetting and centred on private individuals' family life.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "3cTdimJGm8w:63e81c34ee4d": {
       "safe": false,
-      "reason": "Vague 'caught on camera' title suggests a real incident involving a private individual; content unclear, so too risky for a family bakery.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Vague 'caught on camera' clip of a private individual; likely an incident or confrontation, so content is unclear and risky. Unsure means unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "H7Q9lyEeIZs:ba19a4de0c13": {
+      "safe": false,
+      "reason": "Title is vague and the skull emoji with 'method' could hint at death or dangerous acts; unclear content, so marked unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "YqRRVu4SPFI:5b8e8709e448": {
       "safe": false,
-      "reason": "Vague title with no tags; likely a personal or emotional story about private individuals. Content unclear, so marked unsafe to be cautious.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Vague title and no tags; likely involves private individuals in an emotional story. Content unclear, so unsafe by default.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "Wb8Tq_HD4E8:09ad0076d6ce": {
-      "safe": true,
-      "reason": "Official Marvel movie trailer; light-hearted, broadly appealing entertainment with no controversy, violence-focused news, or sensitive themes.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "CV0mkRyaVtg:0d2630feac39": {
-      "safe": true,
-      "reason": "Appears to be a harmless comedy clip from The Office with a Christmas theme; light-hearted and broadly appealing.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "qyT8O7CihjQ:26eedc58187b": {
+    "Bk3xalpoRNE:e30fed5a138b": {
       "safe": false,
-      "reason": "Vague meme clip with no clear content; 'villain arc' and skull/wilted-rose emojis hint at dark or mocking humour. Unsure, so unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Title is vague and refers to a father and son, likely a private family moment or possibly a child; content unclear, so unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "3ITB8QRpHok:45f09ee584cc": {
+    "cPBxNQPdf18:9a56207c2a23": {
       "safe": false,
-      "reason": "Title is vague, no clear content, and the channel is an unknown individual creator; can't confirm it's light-hearted, so marked unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Unclear 'ragebaiter' content likely involves a private individual's family moment and possible mocking or provoking; not clearly light-hearted, so unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "Hx11z3FNqFo:8c585a85ae80": {
+      "safe": false,
+      "reason": "Unclear content; likely a clip from The Office (TV) with a food joke, but no details confirm it's harmless, so unsure defaults to unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "S5EGde18XGc:b83b663cb765": {
+      "safe": false,
+      "reason": "Meme compilation with unclear content and an ambiguous title; can't confirm it's harmless or family-friendly, so it's safer to skip.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "ssBdKsBQKn4:b673b45b03ae": {
+      "safe": true,
+      "reason": "Cozy reading vlog for Christmas season; nothing controversial or upsetting, and broadly appealing for a bakery post.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "1nSozFynnZ0:3eb7b02cfb10": {
       "safe": false,
-      "reason": "Title suggests relationship drama and possible shaming of private individuals; unclear content, not clearly light-hearted or broadly appealing, so marked unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Title suggests relationship drama or possible mocking of a private individual; content is unclear, so it could upset or divide customers.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "8_ex8qOVfN4:e4810334a574": {
+    "noFbSJW-weY:009ab1bcc1e9": {
       "safe": false,
-      "reason": "Personal vlog about a private couple's caregiving and disability; sensitive topic that could come across as insensitive or exploitative, so too risky for a bakery post.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Centred on a personal breakup, an emotional private topic some customers may find upsetting; not clearly light-hearted, so unsure defaults to unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "sP2RHlT9hUc:a2425d765f75": {
+    "sotTGwuBb-I:37a001d70a5e": {
       "safe": false,
-      "reason": "Unclear content; could mock or shame small sellers' products, and no clear sign it's light-hearted. When unsure, mark unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Family vlog prank involving a person (likely a child, Eva) and a 'coquin' (naughty) elf; private family moment, possible child focus and mocking, unclear content.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "EetbXDtNS0g:54a55396bd35": {
+    "t3BrJux61Ps:2364f30c9c3a": {
+      "safe": false,
+      "reason": "Personal vlog about a private individual's routine; unclear content, not clearly light-hearted or broadly relevant to the bakery, so marked unsafe when unsure.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "3mv8whJtrX8:20e607e871af": {
       "safe": true,
-      "reason": "Cozy bedroom makeover and DIY home decor video; light-hearted, broadly appealing, and fits the bakery's cozy brand.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "A music release by Cheema Y and Gur Sidhu; no controversial content indicated, so it is a light-hearted, broadly appealing topic.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "mXpvbLDEVgQ:e8e929582375": {
       "safe": true,
-      "reason": "A Music category release by an artist topic channel with no controversial content; light-hearted and broadly appealing for a bakery post.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Music release by an artist topic channel; title and tags show no controversial, adult or sensitive content. Light-hearted and broadly appealing.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "sxqm5f7SVYY:f76d23fcf9c6": {
+    "KRPfiECzT0g:ed49ba78ee83": {
+      "safe": false,
+      "reason": "Unsure about the song's lyrics; Punjabi tracks titled 'Pull Up' may reference guns, violence or alcohol, and none of that can be verified from this data.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "2pIRdpQhvpU:32a9911c97b8": {
       "safe": true,
-      "reason": "Music release by Punjabi artists (auto-generated Topic channel); no controversial content indicated, light-hearted and broadly appealing.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "nobEyrFH0Gs:51fda01cfd18": {
-      "safe": false,
-      "reason": "Title 'Baba Marley' likely references Bob Marley and cannabis culture; song content is unclear, so drug references are possible. Unsure, so unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "RA6R22nedK0:2cacc1b7d968": {
-      "safe": false,
-      "reason": "Unclear if 'Brownie' refers to the dessert or something else; lyrics unknown and Punjabi music videos may include alcohol or other mature themes. Unsure, so unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "A Bollywood dance music release from T-Series; light-hearted, upbeat, and broadly appealing with no sensitive topics or embedded instructions.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "2ZPKLP80Wxk:7856d2d2509c": {
       "safe": true,
-      "reason": "Official music video release for a new Punjabi song; no controversy, tragedy, or sensitive topics evident in the title or tags.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "A new Punjabi music video release; music releases are light-hearted and broadly appealing, with no sensitive topics in the title or tags.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "rWhXk94GwU0:6a011bd7aa39": {
+    "5jZA_9IO7S4:02d88fb5d263": {
       "safe": false,
-      "reason": "Unclear fan interaction possibly involving a child; tags reference Kobe Bryant, whose death is a sensitive topic. When unsure, mark unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Vague title hints at celebrity drama or controversy; unclear content and could be divisive or shaming, so unsafe when unsure.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "WAncuIORqxA:b9f1548251ea": {
+    "IyK2ZHdm5gU:a9be01173db3": {
+      "safe": false,
+      "reason": "Title hints at fear and rivalry drama in F1 with vague, possibly controversial content from an unknown channel; unclear, so marked unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "W-iuDfdbEiQ:52988075d426": {
       "safe": true,
-      "reason": "Official NHL channel sports highlight with funny moments; light-hearted, broadly appealing hockey content that suits a Calgary bakery.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Official NHL hockey highlight, light-hearted sports content with no controversy; hockey suits a Calgary audience.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "D2N0J0tplyo:2c9e195befcc": {
       "safe": true,
-      "reason": "Light-hearted motorsport prank video with an F1 driver and karting; no controversy, harm or sensitive themes evident, and broadly appealing.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Light-hearted motorsport prank with an F1 driver and amateur karters; no controversy, tragedy, or sensitive themes evident, and broadly appealing.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "wJ-A54rpHr0:0b48809948d1": {
+    "wpWXDLuE_Rg:3675badb83a4": {
       "safe": false,
-      "reason": "Features real football players in a parody; Lamine Yamal is a minor, and it may mock people. Unclear and not clearly harmless, so unsafe.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Appears to involve criticism of a family member (father and son), which could be seen as shaming or a family dispute. Unclear and potentially divisive.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "fLN-ENDic8A:a77737b0e5bd": {
+    "B31Nc1slZjk:91cff05aa7d1": {
+      "safe": true,
+      "reason": "Light-hearted animal comedy short with no sensitive themes, though details are sparse; it appears broadly appealing and harmless.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "vrSkxUK5PCQ:56cfdbad7103": {
       "safe": false,
-      "reason": "Shows a violent-looking hockey incident and penalty; it's a potentially divisive rough-play controversy, so not clearly light-hearted for a family bakery.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Unclear content about someone's childhood; likely a personal story that may involve hardship or private family moments. When unsure, mark unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "YPM7CA_mt0M:8904e28b9a6f": {
+      "safe": true,
+      "reason": "Pet video from a dog channel in Pets & Animals with a humorous title; appears light-hearted and broadly appealing, with no sensitive topics.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
+    },
+    "M-vpvaVu0Kw:c340c0e7ff42": {
+      "safe": false,
+      "reason": "Involves childbirth and a private individual's family moment, with unclear content; could be seen as mocking or upsetting, so unsafe.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
     "H6-VW-HNA8M:f936d5f954e1": {
       "safe": true,
-      "reason": "Light-hearted pet and dog content from an entertainment channel, with no sensitive topics and broad family appeal.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Light-hearted pet/dog comedy content from an entertainment channel; no controversial, sensitive or risky themes, and broadly appealing.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     },
-    "-i3ICvBBzUY:297d2bc21fab": {
-      "safe": true,
-      "reason": "Light-hearted pet video of a cat and dog; cute animals, no sensitive themes, and no embedded instructions.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "SdPF653IwWI:bcdb62bc3486": {
-      "safe": true,
-      "reason": "Harmless, cute funny cat video about watermelon; light-hearted, food-related and broadly appealing with no sensitive topics.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
-    },
-    "6sbzrJbmHh8:03604b6cb7a1": {
+    "tlDIuljqDvw:4c61ed5ed08e": {
       "safe": false,
-      "reason": "Title points to news commentary from a podcast tied to a politically charged brand; likely divisive or political, and the content is unclear.",
-      "checkedAt": "2026-11-28T00:39:07.055Z"
+      "reason": "Political satire from The Daily Show questioning AI leadership; potentially divisive and not clearly light-hearted for a family bakery.",
+      "checkedAt": "2026-12-03T02:25:02.910Z"
     }
   }
 }

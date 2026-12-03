@@ -2,561 +2,554 @@
   "promptVersion": "concepts-v1",
   "model": "claude-sonnet-5-5",
   "entries": {
-    "w_mMrUDZQ7s:6c9c8c6d276f:cfb452524213": {
+    "gD4a9SEBx-8:1268cf0b3dfd:cfb452524213": {
       "concepts": [
         {
-          "hook": "Ever wonder what's hiding behind our kitchen wall? 🥐",
-          "caption": "Everything you love at Rise & Grind starts behind the scenes, long before the doors open at 7. Flour from Alberta, butter from nearby dairies, and a whole lot of early mornings. Come see how the magic gets from our kitchen to your cup and plate. ☕",
-          "visualIdea": "A behind-the-scenes film: start at the back door with the flour delivery, move to the dough mixer, the oven with croissants coming out, then pan to the front counter where a staff member hands over a pastry bag.",
+          "hook": "Every great build starts with a solid foundation. Ours starts at 4 AM. 🍞",
+          "caption": "Good things are built layer by layer, and our sourdough is no different. Flour, water, salt and a whole lot of patience, baked fresh from scratch every morning with Alberta flour. Come grab a loaf while it's still warm! 🥖",
+          "visualIdea": "Time-lapse of a baker shaping dough, scoring a loaf, and sliding it into the oven, ending with a wall of finished loaves on the shelves at Rise & Grind.",
           "hashtags": [
             "#CalgaryBakery",
             "#YYCEats",
-            "#BehindTheBakes",
+            "#SourdoughLove",
             "#BakedFreshDaily"
           ],
           "platform": "TikTok",
           "postingWindow": "Wednesday 7:00-9:00 AM"
         },
         {
-          "hook": "One kitchen, a whole lot of delicious connections 🍞",
-          "caption": "From our kitchen, we send out sourdough, croissants, galettes and brownies, and a little love goes with every one. Our day-old bread even finds its way to a local food bank. Good things really do flow from one warm kitchen. 💛",
-          "visualIdea": "A tidy overhead photo carousel with one slide each for sourdough, croissants, a fruit galette, a brownie, and a final slide of bread bagged up for the food bank donation.",
+          "hook": "Tiny spaces, big surprises. Meet our croissant drawer. 🥐",
+          "caption": "We love a clever bit of hidden storage, but we love what's tucked inside our pastry case even more. Flaky croissants and pain au chocolat, pulled out fresh and ready for your morning. Which one are you picking today? 😄",
+          "visualIdea": "Film a baker sliding open the pastry case drawer and the tray of croissants and pain au chocolat appearing, followed by a close-up of a flaky layered cross-section.",
           "hashtags": [
             "#YYCFoodie",
-            "#CalgaryBakery",
-            "#LowWasteBaking",
-            "#SupportLocalYYC",
-            "#SourdoughLove"
+            "#CalgaryCafe",
+            "#CroissantLove",
+            "#YYCMorning"
           ],
           "platform": "Instagram",
-          "postingWindow": "Thursday 12:00-2:00 PM"
+          "postingWindow": "Thursday 7:00-8:30 AM"
         },
         {
-          "hook": "Saturday plan: one stop, whole family happy 🥯",
-          "caption": "Cinnamon buns are out of the oven for Saturday, and there's coffee for the grown-ups and a pastry for everyone else. Grab a table, spread out, and stay a while. We're open 7 to 4 and the buns won't wait! 😄",
-          "visualIdea": "Film a warm, handheld clip of a tray of fresh cinnamon buns being pulled from the oven, then a family-friendly table with buns, a latte and a croissant, ending on the shop's front door sign.",
+          "hook": "Build your own perfect Saturday: step one, cinnamon bun. 🛠️",
+          "caption": "Here's our weekend DIY plan: grab the family, pick a cozy table, add a warm cinnamon bun and a fresh coffee. No tools required, just an appetite! Our Saturday special is ready when you are. 🧡",
+          "visualIdea": "Overhead shot of a table being 'assembled' step by step: a plate with a cinnamon bun, a latte, a napkin and a fork, with a family's hands reaching in.",
           "hashtags": [
-            "#YYCWeekend",
             "#CalgaryFamilies",
+            "#YYCWeekend",
             "#CinnamonBunSaturday",
-            "#YYCCafe"
+            "#SupportLocalYYC"
           ],
           "platform": "Facebook",
           "postingWindow": "Friday 4:00-6:00 PM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     },
-    "Wb8Tq_HD4E8:09ad0076d6ce:cfb452524213": {
+    "jxnAwaMCWU0:6b03f3297e9f:cfb452524213": {
       "concepts": [
         {
-          "hook": "Assembling the ultimate breakfast team ☕🥐",
-          "caption": "Every great team needs the right lineup. Ours: a flaky croissant, a crusty sourdough loaf and a hot espresso. Together they save your morning. Come assemble your crew before work, we open at 7! 🦸",
-          "visualIdea": "Overhead shot of a croissant, a sourdough loaf and an espresso arranged like a lineup on the counter, with a quick pan across each item and a staff member sliding the coffee into frame.",
+          "hook": "Plot twist: it looks like one thing, but it's actually dessert 👀",
+          "caption": "We love a good surprise, especially when it's edible! Our custom cake team can turn your idea into a showstopper that fools everyone until the first slice. Got a birthday or gathering coming up? Tell us your wild idea and we'll bake it fresh from scratch. 🎂",
+          "visualIdea": "Short video: a baker slowly slices into a finished custom celebration cake in the Rise & Grind kitchen, revealing the layers inside, then a quick shot of the baker grinning at the camera.",
           "hashtags": [
-            "#CalgaryBakery",
-            "#YYCEats",
+            "#YYCBakery",
+            "#CalgaryEats",
+            "#CustomCakesCalgary",
+            "#YYCFoodie",
+            "#BakedFreshDaily"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Thursday 12:00-1:00 PM"
+        },
+        {
+          "hook": "Guess what's hiding in this golden, flaky beauty? 🥐",
+          "caption": "Fall baking is all about cozy surprises. Our croissants and pain au chocolat are laid with real Alberta butter, with plenty of chocolate tucked inside. Come see for yourself before they're gone. Pair one with a hot latte and call it a perfect morning. ☕",
+          "visualIdea": "Close-up filming of a pain au chocolat being torn in half to show the flaky layers and melted chocolate, with a steaming latte in the background on a wooden counter by the shop window.",
+          "hashtags": [
+            "#YYCBakery",
             "#YYCCoffee",
-            "#FreshBaked",
-            "#RiseAndGrind"
+            "#CalgaryFoodie",
+            "#CroissantLove",
+            "#SupportLocalYYC"
           ],
           "platform": "Instagram",
           "postingWindow": "Wednesday 7:00-9:00 AM"
         },
         {
-          "hook": "Big blockbuster energy, but make it cinnamon bun 🎬",
-          "caption": "Saturday is our big premiere: warm, gooey cinnamon buns fresh out of the oven. No spoilers, but the ending involves extra icing. Bring the family and grab a box before the sold-out sign shows up! 🍥",
-          "visualIdea": "Slow-motion video of icing being poured over a tray of just-baked cinnamon buns, then a cut to a family pulling one apart at a cafe table. Add a hand-written chalkboard sign reading 'Now Showing: Saturday Buns'.",
-          "hashtags": [
-            "#YYCFamilies",
-            "#CalgaryBakery",
-            "#CinnamonBuns",
-            "#YYCWeekend",
-            "#SaturdaySpecial"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Saturday 8:00-10:00 AM"
-        },
-        {
-          "hook": "Plot twist: your cake is the main event 🎂",
-          "caption": "Planning a birthday or party? Our custom celebration cakes are baked from scratch with local Alberta flour and dairy, and designed with you. Tell us your theme and we will build something worth cheering about. Message us or pop in to book! 🎉",
-          "visualIdea": "Short behind-the-scenes reel of a baker decorating a custom cake, ending with a reveal of the finished cake on the counter and the customer's happy reaction (with permission).",
-          "hashtags": [
-            "#YYCCakes",
-            "#CalgaryBakery",
-            "#CustomCakes",
-            "#YYCBirthday",
-            "#SupportLocalYYC"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Thursday 11:00 AM-1:00 PM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "CV0mkRyaVtg:0d2630feac39:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Plot twist: the best part of your workday starts at 7 AM ☕",
-          "caption": "Office life is full of big feelings, and we get it. Before the inbox hits, swing by for a flaky croissant and a hot latte. Baked fresh from scratch this morning, with Alberta flour and dairy. Your 9 AM self will thank you 🥐",
-          "visualIdea": "Quick-cut video: a barista slides a latte and a warm croissant across the counter to a commuter in work clothes, then a close-up of the croissant being torn open to show the layers.",
-          "hashtags": [
-            "#CalgaryCoffee",
-            "#YYCEats",
-            "#CalgaryBakery",
-            "#MorningRitual"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Tuesday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Team meeting? Bring the brownies. 🍫",
-          "caption": "Every office has a snack hero, and it could be you. Grab a box of brownies and a few cinnamon buns on Saturday to share with the crew. Fresh-baked and made to be passed around. Cheers to the coworkers who make the day better 💛",
-          "visualIdea": "Overhead photo of a bakery box open on a desk with brownies, with a coffee cup and notepad around it. Add a hand-written label reading 'Office hero snacks'.",
+          "hook": "Family cake challenge: can you guess which one is the real recipe? 🍰",
+          "caption": "Weekend plans? Bring the whole crew by for our Saturday cinnamon buns, still warm from the oven. Kids can pick their favourite treat, parents can grab a coffee, and everyone leaves happy. Our day-old bread goes to the local food bank, so every bake does a little extra good. 💛",
+          "visualIdea": "Photo carousel: a tray of fresh cinnamon buns coming out of the oven, a child pointing at the pastry case, and a family sharing a bun at a cafe table.",
           "hashtags": [
             "#YYCBakery",
-            "#CalgaryFoodie",
-            "#YYCOffice",
-            "#BrownieTreats"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Wednesday 11:00 AM-1:00 PM"
-        },
-        {
-          "hook": "Big announcements deserve a big cake 🎂",
-          "caption": "Birthdays, promotions, last-day-before-holidays: we bake it all. Our custom celebration cakes are made from scratch and decorated by hand right here in the shop. Tell us the occasion and we'll handle the sweet part. Order a few days ahead 🎉",
-          "visualIdea": "Time-lapse of a baker piping the final decoration on a custom celebration cake, ending with the finished cake on the counter and a staff member giving a cheerful wave.",
-          "hashtags": [
-            "#CalgaryCakes",
-            "#YYCBirthday",
-            "#CustomCakesYYC",
-            "#SupportLocalYYC"
+            "#YYCFamilies",
+            "#CalgaryWeekend",
+            "#CinnamonBuns",
+            "#YYCEats"
           ],
           "platform": "Facebook",
-          "postingWindow": "Thursday 12:00-2:00 PM"
+          "postingWindow": "Saturday 8:00-10:00 AM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     },
-    "EetbXDtNS0g:54a55396bd35:cfb452524213": {
+    "ssBdKsBQKn4:b673b45b03ae:cfb452524213": {
       "concepts": [
         {
-          "hook": "Your morning routine deserves a cozy makeover too ☕",
-          "caption": "Forget the throw pillows, the coziest corner in Calgary starts with a warm croissant and a fresh latte. Come in, pick your spot and settle in. We baked it fresh this morning, so all you have to do is get comfy. 🥐",
-          "visualIdea": "Short video of a window seat in the cafe being 'styled' with a blanket-soft croissant, a latte with art, and a stack of pain au chocolat. Finish with a slow pan across the cozy seating area.",
+          "hook": "Plot twist: the best chapter of your day starts with a warm croissant 🥐",
+          "caption": "Cozy reading season is here and we're fully on board. Grab a flaky croissant and a drip coffee, find a corner, and let the pages (and the butter) do their thing. Our study-friendly seats are waiting for you. 📚☕",
+          "visualIdea": "Overhead shot of a croissant and a mug of coffee on a cafe table next to an open paperback and a pair of cozy knit mittens. Finish with a slow pan to an empty window seat in the shop.",
           "hashtags": [
+            "#CalgaryCafe",
             "#YYCEats",
-            "#CalgaryBakery",
-            "#CozyCafe",
-            "#YYCCoffee",
-            "#RiseAndGrindBakery"
+            "#CozyReads",
+            "#BakeryLife",
+            "#YYCBakery"
           ],
           "platform": "Instagram",
-          "postingWindow": "Tuesday 7:00-9:00 AM"
+          "postingWindow": "Sunday 8:00-10:00 AM"
         },
         {
-          "hook": "We don't do bedroom makeovers, but we do cake makeovers 🎂",
-          "caption": "Plain cake in, showstopper out! Our custom celebration cakes get the full glow-up, designed around your person, your theme and your favourite flavours. Birthday or anniversary, we'll make it a little sweeter. Message us to start your order. 💛",
-          "visualIdea": "Time-lapse of a baker decorating a plain frosted cake into a finished celebration cake in the shop kitchen, with a before-and-after reveal at the end.",
+          "hook": "Your study spot has snacks. You're welcome. 🎓🥖",
+          "caption": "Midterm season or just a good book, we've got the table, the Wi-Fi-friendly vibes and the fuel. Pair an espresso with a gluten-free brownie and settle in for a few chapters. Everything is baked fresh from scratch this morning. 💛",
+          "visualIdea": "Short vertical video: a student sits down with a book and notebook, a barista slides over a latte and a gluten-free brownie, then a quick close-up of the first bite with the book page turning.",
           "hashtags": [
-            "#YYCCakes",
-            "#CalgaryBaker",
-            "#CustomCakes",
-            "#YYCBirthday",
-            "#BakeryTikTok"
+            "#YYCStudySpot",
+            "#CalgaryStudents",
+            "#UofCLife",
+            "#CafeReads",
+            "#YYCCoffee"
           ],
           "platform": "TikTok",
-          "postingWindow": "Thursday 5:00-7:00 PM"
+          "postingWindow": "Wednesday 3:00-4:00 PM"
         },
         {
-          "hook": "Cozy Saturday mood: cinnamon buns and nowhere to be 🌀",
-          "caption": "Saturday means cinnamon buns, and they're warm, gooey and ready for the whole family. Grab a box, snag a table and make the weekend feel like a little sanctuary. Made from scratch with Alberta flour and dairy. Come early, they go fast! 😄",
-          "visualIdea": "Close-up of a tray of cinnamon buns fresh from the oven, then a family at a cafe table pulling one apart, with coffee mugs and soft morning light.",
+          "hook": "Saturday plans: cinnamon buns and a good book. That's it. That's the plan. 📖",
+          "caption": "Slow weekend mornings call for our Saturday cinnamon buns, still warm and gooey from the oven. Bring the family, bring a book, and stay a while. Made with Alberta flour and dairy, because cozy tastes better local. 🧡",
+          "visualIdea": "Close-up of a tray of fresh cinnamon buns coming out of the oven, then a cozy table scene with a stack of kids' picture books and a pulled-apart bun with steam rising.",
           "hashtags": [
-            "#YYCFamily",
-            "#CalgaryBakery",
-            "#CinnamonBuns",
+            "#CalgaryFamilies",
             "#YYCWeekend",
-            "#SupportLocalYYC"
+            "#CinnamonBuns",
+            "#SupportLocalYYC",
+            "#YYCFoodie"
           ],
           "platform": "Facebook",
-          "postingWindow": "Saturday 7:30-9:30 AM"
+          "postingWindow": "Saturday 7:00-9:00 AM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "3mv8whJtrX8:20e607e871af:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Fresh out of the oven before the city wakes up ☀️",
+          "caption": "Our ovens fire up long before the morning commute. Every sourdough loaf and croissant is baked from scratch with Alberta flour and dairy. Swing by on your way to work and grab a warm one. Your Tuesday deserves it 🥐",
+          "visualIdea": "Short vertical video: a baker pulling a tray of golden croissants from the oven, steam rising, then a cut to a paper bag and a coffee being handed across the counter.",
+          "hashtags": [
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#FreshBaked",
+            "#SourdoughLove",
+            "#YYCCoffee"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Tuesday 6:30-8:00 AM"
+        },
+        {
+          "hook": "Saturday is cinnamon bun day. Consider this your sign 🌀",
+          "caption": "Gooey, warm and only here on Saturdays. Bring the whole crew, grab a table and take your time. We'll keep the coffee coming and the buns rolling. Come early, because they go fast!",
+          "visualIdea": "Overhead photo of a tray of cinnamon buns with icing being drizzled on, with a family-sized box and two mugs of coffee beside it on a cafe table.",
+          "hashtags": [
+            "#YYCFamilies",
+            "#CinnamonBunSaturday",
+            "#CalgaryEats",
+            "#YYCBrunch",
+            "#SupportLocalYYC"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Friday 4:00-6:00 PM"
+        },
+        {
+          "hook": "Nothing goes to waste in this bakery 🍞💛",
+          "caption": "We bake fresh every morning, and our day-old bread goes to a local food bank here in Calgary. Good bread should always find a table. Thanks for helping us keep our neighbourhood fed 🙌",
+          "visualIdea": "Photo of a staff member packing day-old sourdough loaves into crates at the back of the shop, with a handwritten sign reading 'Fresh today, shared tomorrow' next to the loaves.",
+          "hashtags": [
+            "#YYCCommunity",
+            "#LowWasteBakery",
+            "#CalgaryLocal",
+            "#YYCFoodBank",
+            "#NeighbourhoodBakery"
+          ],
+          "platform": "Facebook",
+          "postingWindow": "Sunday 9:00-11:00 AM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
     },
     "mXpvbLDEVgQ:e8e929582375:cfb452524213": {
       "concepts": [
         {
-          "hook": "Small luxuries, big flavour: the everyday kind. ✨",
-          "caption": "Luxury doesn't have to cost a fortune. Sometimes it's a buttery, flaky croissant and a fresh espresso before work. Baked from scratch this morning with Alberta flour and dairy. Treat yourself, you've earned it! 🥐☕",
-          "visualIdea": "Close-up slow shot of a warm croissant being pulled apart to show the layers, then a barista pouring an espresso beside it on the counter, with morning light through the shop window.",
+          "hook": "Small luxuries, big flavour: the 7 AM edition ✨",
+          "caption": "Luxury doesn't have to cost a fortune. Sometimes it's a buttery croissant still warm from the oven and a perfectly pulled espresso. Treat yourself before work, you've earned it. 🥐☕",
+          "visualIdea": "Close-up of a warm croissant being pulled apart to show the layers, then a barista pouring an espresso beside it on the counter in morning light.",
           "hashtags": [
-            "#YYCEats",
             "#CalgaryBakery",
+            "#YYCEats",
             "#YYCCoffee",
             "#CroissantLove",
             "#SmallLuxuries"
           ],
           "platform": "Instagram",
-          "postingWindow": "Wednesday 7:00-9:00 AM"
+          "postingWindow": "Wednesday 7:00-8:30 AM"
         },
         {
-          "hook": "POV: your Saturday just got a major upgrade 🧁",
-          "caption": "Warm cinnamon buns, gooey in the middle and iced while you watch. Our Saturday special is the ultimate weekend indulgence for the whole family. Come say hi, grab a box and make the morning feel a little fancy. 💛",
-          "visualIdea": "Vertical video of a tray of fresh cinnamon buns coming out of the oven, a baker drizzling icing, then a family-style box being closed and handed across the counter with a smile.",
+          "hook": "Fancy cake, zero fuss. Watch this one come to life 🎂",
+          "caption": "Our custom celebration cakes are made from scratch with Alberta dairy and a whole lot of love. Tell us the occasion and we'll make it feel extra special. Ordering for a birthday? Message us or pop by the counter! 💛",
+          "visualIdea": "Time-lapse of a baker decorating a custom celebration cake, ending with a slow reveal of the finished cake on a stand in the shop window.",
+          "hashtags": [
+            "#YYCCakes",
+            "#CalgaryBirthday",
+            "#CustomCakesCalgary",
+            "#YYCBakery",
+            "#CakeReveal"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Thursday 12:00-1:30 PM"
+        },
+        {
+          "hook": "The real luxury? A slow Saturday morning with a warm cinnamon bun 🧡",
+          "caption": "Cinnamon buns are our Saturday special, and they're worth the walk over. Grab a seat, order a coffee and take your time. Bring the family, bring a friend, or just treat yourself. They go fast, so come early! 😉",
+          "visualIdea": "Overhead shot of a tray of fresh cinnamon buns with icing being drizzled, then a family sharing one at a cafe table with coffee and a hot chocolate.",
+          "hashtags": [
+            "#YYCFamilyFun",
+            "#CalgaryWeekend",
+            "#CinnamonBuns",
+            "#YYCFoodie",
+            "#SaturdayTreat"
+          ],
+          "platform": "Facebook",
+          "postingWindow": "Saturday 7:00-9:00 AM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "2pIRdpQhvpU:32a9911c97b8:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Warning: this bakery may cause spontaneous dancing 💃",
+          "caption": "Our croissants come out of the oven and the whole kitchen gets a little bounce in its step. Fresh butter, flaky layers, and a happy shuffle at the pastry case. Come by and see which treat gets your best move! 🥐",
+          "visualIdea": "Quick-cut video of a baker pulling a tray of golden croissants from the oven, then a playful shimmy behind the counter, ending with a close-up of a croissant being torn open to show the layers.",
+          "hashtags": [
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#CroissantLove",
+            "#BakedFreshDaily"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Wednesday 7:30-9:00 AM"
+        },
+        {
+          "hook": "Saturday groove: the cinnamon bun shuffle 🌀",
+          "caption": "Saturday means cinnamon buns, and they're worth a little celebration. Warm, gooey and baked from scratch this morning with Alberta flour and dairy. Bring the whole family and pick your favourite dance partner. Fair warning: they go fast! 🧡",
+          "visualIdea": "Overhead shot of a tray of cinnamon buns being iced, with a family's hands each reaching in to grab one. Finish with a slow pull-apart of a warm bun by the cafe window.",
           "hashtags": [
             "#YYCFamilies",
             "#CalgaryFoodie",
             "#CinnamonBuns",
             "#SaturdayTreat",
-            "#YYCBakery"
+            "#SupportLocalYYC"
           ],
-          "platform": "TikTok",
-          "postingWindow": "Saturday 8:00-10:00 AM"
+          "platform": "Instagram",
+          "postingWindow": "Saturday 7:00-9:00 AM"
         },
         {
-          "hook": "Fancy cake, neighbourhood prices? Let's talk. 🎂",
-          "caption": "Celebrating something special? Our custom cakes are made from scratch with local ingredients and a whole lot of care. Tell us your theme and we'll make it feel like a real occasion. DM us or pop in to chat flavours! 🎉",
-          "visualIdea": "Photo carousel: a decorator piping detail on a custom celebration cake, a finished cake on a stand, and a slice cut to show the layers inside the shop.",
+          "hook": "Dad-approved, mom-approved, everybody-approved 🎂",
+          "caption": "Birthdays, graduations, family get-togethers: our custom celebration cakes are made to bring out the party moves. Tell us your theme and we'll bake it from scratch with local ingredients. Order a few days ahead and we'll handle the sweet part! 🎉",
+          "visualIdea": "Time-lapse of a baker decorating a custom celebration cake, then a reveal shot of the finished cake on the counter with candles lit and a happy customer picking it up.",
           "hashtags": [
-            "#YCCakes",
+            "#CalgaryCakes",
             "#YYCBirthday",
-            "#CalgaryCustomCakes",
-            "#YYCEvents",
+            "#CustomCakes",
             "#CelebrationCake"
           ],
           "platform": "Facebook",
           "postingWindow": "Thursday 11:00 AM-1:00 PM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     },
-    "sxqm5f7SVYY:f76d23fcf9c6:cfb452524213": {
+    "2ZPKLP80Wxk:7856d2d2509c:cfb452524213": {
       "concepts": [
         {
-          "hook": "Your morning playlist has nothing on the sound of a fresh croissant crackling 🥐",
-          "caption": "Some songs get stuck in your head. Our croissants get stuck in your heart. Baked from scratch every morning with Alberta butter, they're best enjoyed warm with a flat white before work. Come say hi, we've got the good stuff ready at 7!",
-          "visualIdea": "Close-up video with sound on: hands pulling apart a warm croissant, flaky layers shattering, steam rising, then cut to a barista pouring a flat white at the counter.",
+          "hook": "New music drop? We've got a fresh drop of our own 🥐",
+          "caption": "Everyone's talking about new music this week, so here's our own release: croissants straight from the oven. Baked from scratch with Alberta butter and flour, and the crackle is the best part. Come in before work and hear it for yourself. 🎶",
+          "visualIdea": "Close-up video with sound on of a baker pulling a tray of croissants from the oven, then a hand breaking one open to show the flaky layers and capture the crackle.",
           "hashtags": [
-            "#CalgaryEats",
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#FreshCroissants",
+            "#RiseAndGrind"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Wednesday 7:00-9:00 AM"
+        },
+        {
+          "hook": "Your weekend playlist needs a snack. Saturday = cinnamon buns 🎧",
+          "caption": "Put on your favourite tunes, grab the family and head to Rise & Grind. Our Saturday cinnamon buns are warm, gooey and made from scratch. Sharing is optional, but we won't judge. 😄",
+          "visualIdea": "Flat-lay of a tray of cinnamon buns beside a coffee cup and a phone with headphones, then a quick clip of icing being drizzled over the buns.",
+          "hashtags": [
+            "#YYCFamilies",
+            "#CalgaryWeekend",
+            "#CinnamonBuns",
+            "#SaturdayTreat",
+            "#YYCFood"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Saturday 7:30-9:30 AM"
+        },
+        {
+          "hook": "Study session soundtrack: headphones, espresso, brownie 📚",
+          "caption": "Finals grind or work deadline, we've got a cozy corner and a good playlist-worthy pairing. Try an espresso with our gluten-free brownie. Baked fresh this morning, and the Wi-Fi is friendly too. ☕",
+          "visualIdea": "Short video of a student's table with laptop, headphones, a latte and a gluten-free brownie, with a barista sliding the plate into frame.",
+          "hashtags": [
+            "#CalgaryStudents",
+            "#YYCCafe",
+            "#StudySpot",
+            "#GlutenFreeTreats"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Tuesday 3:00-5:00 PM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "W-iuDfdbEiQ:52988075d426:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Game night in Calgary? Fuel up like a champ. 🏒",
+          "caption": "Hockey season has Calgary buzzing, and our ovens are doing their own kind of overtime. Grab a flaky croissant or a pain au chocolat on your way to work, baked fresh this morning from scratch. Score a pastry, win the day! 🥐",
+          "visualIdea": "Quick overhead shot of a tray of croissants and pain au chocolat on the counter, then a hand grabbing one with a coffee cup beside it. Add a small paper sign reading 'Power play pastries'.",
+          "hashtags": [
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#YYCFood",
+            "#Croissants",
+            "#HockeySeason"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Wednesday 7:00-9:00 AM"
+        },
+        {
+          "hook": "Our sourdough has no trouble staying in the net. 🥅",
+          "caption": "Every loaf is made with local Alberta flour and baked fresh each morning. It's a sure thing for sandwiches, toast, or game-day snacking at home. Come grab one before the final buzzer, because they go fast! 🍞",
+          "visualIdea": "Film a baker sliding a tray of sourdough loaves out of the oven, then pull the camera back to show a stack of loaves lined up on the shelf like a team lineup. Finish with a bread-knife slice revealing the crumb.",
+          "hashtags": [
             "#YYCBakery",
-            "#CroissantLove",
+            "#CalgaryLocal",
+            "#SourdoughLove",
+            "#ShopLocalYYC",
+            "#AlbertaMade"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Friday 11:00 AM-1:00 PM"
+        },
+        {
+          "hook": "Weekend plan: cinnamon buns, then whatever the family picks. 🧡",
+          "caption": "Saturday is cinnamon bun day at Rise & Grind! Warm, gooey and baked fresh this morning. Bring the whole crew, pair them with a latte or drip coffee, and kick off the weekend the neighbourly way. ☕",
+          "visualIdea": "Close-up of a fresh cinnamon bun being pulled apart with icing stretching, then a wide shot of a family at a table with coffees and a box of buns.",
+          "hashtags": [
+            "#CalgaryFamilies",
+            "#YYCWeekend",
+            "#CinnamonBuns",
             "#YYCCoffee",
-            "#BakedFresh"
+            "#CalgaryBakery"
+          ],
+          "platform": "Facebook",
+          "postingWindow": "Saturday 7:30-9:30 AM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "D2N0J0tplyo:2c9e195befcc:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Pit stop in under 3 minutes? Ours is a coffee and a croissant. ☕🥐",
+          "caption": "Racing to work? Make your morning pit stop at Rise & Grind. Fresh croissants, pain au chocolat and a hot espresso, ready before your green light. Fuel up, Calgary! 🏁",
+          "visualIdea": "Fast-paced film: a hand slides an espresso and a warm croissant across the counter, then a quick shot of the cafe door opening with the 'Open 7 AM' sign. Add a playful checkered napkin or flag toothpick on the pastry.",
+          "hashtags": [
+            "#YYCEats",
+            "#CalgaryBakery",
+            "#YYCCoffee",
+            "#MorningPitStop"
           ],
           "platform": "TikTok",
           "postingWindow": "Wednesday 7:00-8:30 AM"
         },
         {
-          "hook": "Make room on your weekend playlist: Saturday cinnamon bun drop 🎶",
-          "caption": "Every great weekend needs a feel-good soundtrack, and ours smells like cinnamon and brown sugar. Our Saturday cinnamon buns are baked fresh and gone fast, so bring the family and grab yours early. Seats by the window are first come, first served!",
-          "visualIdea": "Reel of a tray of cinnamon buns coming out of the oven, a baker drizzling icing, then a family at a table each holding a bun, with the shop door sign flipped to open.",
+          "hook": "Plot twist: the fastest thing in our shop is the cinnamon buns. 😏",
+          "caption": "Our Saturday cinnamon buns have a tendency to vanish before the second lap. Fresh from the oven, made from scratch with local Alberta flour and dairy. Come early, bring the family, and grab yours before they cross the finish line! 🏎️",
+          "visualIdea": "Time-lapse of a tray of cinnamon buns coming out of the oven, then the tray emptying as customers' hands grab them. End on a staff member holding the last bun with a cheeky shrug.",
           "hashtags": [
-            "#YYCFamilyFun",
-            "#CalgaryWeekend",
+            "#YYCBakery",
+            "#CalgaryFamilies",
             "#CinnamonBuns",
-            "#YYCFoodie",
-            "#SupportLocalYYC"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Friday 4:00-6:00 PM"
-        },
-        {
-          "hook": "Our study-session playlist: sourdough, espresso and zero distractions 📚",
-          "caption": "Students, we see you grinding through finals. Pull up a chair, plug in, and let a brownie and a hot drip coffee do the heavy lifting. Our day-old bread goes to a local food bank, so every loaf you love helps a neighbour too. 💛",
-          "visualIdea": "Cozy photo carousel: a laptop and notebook on a cafe table with a coffee and brownie, a stack of sourdough loaves on the shelf, and a staff member smiling behind the counter.",
-          "hashtags": [
-            "#CalgaryStudents",
-            "#YYCStudySpot",
-            "#YYCCafe",
-            "#YYCBrownies",
-            "#LocalAlbertaFlour"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Sunday 9:00-11:00 AM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "2ZPKLP80Wxk:7856d2d2509c:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Your morning just got a soundtrack... and it smells like butter 🥐",
-          "caption": "New music drops every week, and our ovens have their own hit single: fresh croissants at 7:00 sharp. Flaky, golden and baked from scratch with Alberta butter. Come grab one before work and let your day start on a high note 🎶☕",
-          "visualIdea": "Short vertical video: staff pulling a tray of croissants out of the oven, close-up of steam and flaky layers, then a hand lifting one next to a fresh espresso on the counter. Use natural shop sounds, no music from any video.",
-          "hashtags": [
-            "#CalgaryBakery",
-            "#YYCEats",
-            "#FreshCroissants",
-            "#RiseAndGrind",
-            "#YYCCoffee"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Wednesday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Saturday has a beat, and it goes cinnamon, cinnamon, bun 🎵",
-          "caption": "Fresh music, fresh bakes! Our Saturday cinnamon buns are back, warm, gooey and made from scratch this morning. Bring the family, grab a table and make the weekend sweeter. Get here early because they dance out the door fast 😄",
-          "visualIdea": "Overhead photo or reel of a tray of cinnamon buns just out of the oven, icing being drizzled, then a family at a cafe table pulling one apart. Show the Saturday special chalkboard sign.",
-          "hashtags": [
-            "#YYCFamilies",
-            "#CalgaryBakery",
-            "#CinnamonBuns",
-            "#YYCWeekend",
-            "#SaturdayTreat"
+            "#SaturdayTreat",
+            "#YYCFood"
           ],
           "platform": "Instagram",
           "postingWindow": "Saturday 7:00-9:00 AM"
         },
         {
-          "hook": "Celebrations are better with a showstopper 🎂✨",
-          "caption": "When the party's the main event, the cake should steal the show. Our custom celebration cakes are baked from scratch with local Alberta flour and dairy, designed just for your big day. Message us to plan yours, and we'll bring the sweetness 🎉",
-          "visualIdea": "Time-lapse of a baker decorating a custom birthday cake at the bench, ending with a slow turn of the finished cake on a stand with candles lit, in the shop's warm light.",
+          "hook": "Not everyone is who they seem... but our sourdough is exactly what it looks like. 🍞",
+          "caption": "No tricks here, just flour, water, salt and a whole lot of patience. Our sourdough loaves are baked fresh every morning with local Alberta flour. What you see is what you get: honest, crusty and delicious. Stop by and see for yourself! 😄",
+          "visualIdea": "Close-up of a baker scoring a loaf, then a cut-open loaf showing the crumb. Finish with the staff member smiling next to the bread rack with a small sign reading 'No tricks, just bread.'",
           "hashtags": [
-            "#YYCCakes",
+            "#YYCSourdough",
             "#CalgaryBakery",
-            "#CustomCakes",
-            "#YYCEvents",
-            "#BirthdayCake"
+            "#YYCLocal",
+            "#BakedFresh"
+          ],
+          "platform": "Facebook",
+          "postingWindow": "Friday 11:00 AM-1:00 PM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "B31Nc1slZjk:91cff05aa7d1:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Plot twist: it looks like a plain loaf... until you slice it 👀",
+          "caption": "We love a good surprise, and our sourdough has one. Crackly crust outside, soft and tangy crumb inside. Baked fresh from scratch every morning with Alberta flour. Come see what's hiding in today's batch! 🥖",
+          "visualIdea": "Film a close-up of a whole sourdough loaf on the counter, then a slow bread knife slice revealing the airy crumb. Add a quick reaction from a baker smiling at the camera.",
+          "hashtags": [
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#SourdoughLove",
+            "#BakedFresh"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Wednesday 11:30 AM-1:00 PM"
+        },
+        {
+          "hook": "Is it a croissant or a pain au chocolat? Tear it open to find out 🥐🍫",
+          "caption": "Two pastries, one very important question. One is buttery and flaky, the other hides a chocolatey secret. Which one is your pick before work? Fresh out of the oven from 7 AM, Tuesday to Sunday. ☕",
+          "visualIdea": "Overhead shot of a tray with croissants and pain au chocolat side by side. Hands pull one apart in slow motion to show the flaky layers and the chocolate centre, with a coffee beside it.",
+          "hashtags": [
+            "#YYCFoodie",
+            "#CalgaryCafe",
+            "#CroissantLovers",
+            "#YYCCoffee"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Thursday 7:00-8:30 AM"
+        },
+        {
+          "hook": "Guess what's hiding under the icing this Saturday? 😄",
+          "caption": "Saturday means cinnamon buns, and they're worth the wait. Gooey, swirly and still warm when they hit the counter. Bring the family, grab a coffee and treat the crew. Fair warning: they go fast! 🧡",
+          "visualIdea": "Short video of a baker lifting a tray of warm cinnamon buns out of the oven, then drizzling icing over them. End with a family at a cafe table each pulling apart a bun.",
+          "hashtags": [
+            "#YYCWeekend",
+            "#CalgaryFamilies",
+            "#CinnamonBuns",
+            "#SupportLocalYYC",
+            "#YYCBakery"
+          ],
+          "platform": "Facebook",
+          "postingWindow": "Saturday 7:00-9:00 AM"
+        }
+      ],
+      "createdAt": "2026-12-03T02:25:15.923Z"
+    },
+    "YPM7CA_mt0M:8904e28b9a6f:cfb452524213": {
+      "concepts": [
+        {
+          "hook": "Our bakery has a few sneaky little troublemakers... and they're all made of butter. 🥐",
+          "caption": "Funny pet videos are everywhere right now, and honestly, our croissants cause their own kind of chaos. One bite and the flaky crumbs go everywhere! 😄 Fresh out of the oven every morning from scratch, with Alberta butter. Come grab one before work, napkins on us.",
+          "visualIdea": "Close-up filmed video of a golden croissant being pulled apart, flaky crumbs scattering across the counter, then a staff member laughing and brushing them off with a tiny brush.",
+          "hashtags": [
+            "#CalgaryBakery",
+            "#YYCEats",
+            "#CroissantLove",
+            "#RiseAndGrindYYC"
+          ],
+          "platform": "TikTok",
+          "postingWindow": "Wednesday 7:30-9:00 AM"
+        },
+        {
+          "hook": "Plot twist: the best part of your weekend smells like cinnamon. 🌀",
+          "caption": "Saturday means cinnamon buns, and the line of happy families says it all. Grab a box for the crew, because pets and kids alike go wild for that smell. 🧡 Baked fresh this morning with local Alberta flour and dairy. They go fast, so come early!",
+          "visualIdea": "Short clip of a tray of warm cinnamon buns coming out of the oven, icing being drizzled on top, then a family at a cafe table reaching for the same bun.",
+          "hashtags": [
+            "#YYCFamilies",
+            "#CalgaryBakery",
+            "#CinnamonBuns",
+            "#SaturdayTreat",
+            "#YYCFood"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Saturday 7:00-9:00 AM"
+        },
+        {
+          "hook": "Small oopsies, big smiles: the day-old loaf edition. 🍞",
+          "caption": "Not every loaf sells the day it's baked, and that's okay. We donate our day-old sourdough to a local food bank so nothing goes to waste. 💛 Thanks, Calgary, for helping us share the good stuff. Grab a fresh loaf today and you're part of it too.",
+          "visualIdea": "Photo of a staff member in an apron packing sourdough loaves into paper bags and boxes at the back counter, with a fresh loaf and a handwritten 'Thank you, Calgary' sign beside them.",
+          "hashtags": [
+            "#YYCCommunity",
+            "#CalgaryBakery",
+            "#SourdoughLove",
+            "#LowWasteBaking"
           ],
           "platform": "Facebook",
           "postingWindow": "Thursday 11:00 AM-1:00 PM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "WAncuIORqxA:b9f1548251ea:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Calgary, hockey season has our hearts (and our ovens) fired up 🏒",
-          "caption": "Game night plans? Start with a box of fresh croissants and pain au chocolat from us. Baked from scratch every morning with Alberta flour and dairy, so you can cheer louder on a full stomach. Pop in Tue-Sun from 7:00 to 16:00. 🥐",
-          "visualIdea": "Overhead shot of a tray of croissants and pain au chocolat on the counter beside a small hockey stick and a foam puck, with a staff member sliding the tray into a pastry box.",
-          "hashtags": [
-            "#YYCBakery",
-            "#CalgaryEats",
-            "#HockeyNight",
-            "#RiseAndGrindYYC",
-            "#FreshBaked"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Friday 3:00-5:00 PM"
-        },
-        {
-          "hook": "Hockey fans, we've got a hat trick for you 🎩",
-          "caption": "Three treats, one box: a flaky croissant, a gooey Saturday cinnamon bun and a brownie. It's our playful take on the big-game snack lineup. Come by this weekend and score a box for the family! 🧡",
-          "visualIdea": "Quick 10-second video: a staff member counts '1, 2, 3' while placing a croissant, a cinnamon bun and a brownie into a box, then closes the lid with a smile.",
-          "hashtags": [
-            "#YYCFoodie",
-            "#CalgaryBakery",
-            "#HatTrickTreats",
-            "#SaturdayTreat",
-            "#SupportLocalYYC"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Saturday 8:00-10:00 AM"
-        },
-        {
-          "hook": "Our favourite team sport? Sharing a warm cinnamon bun 🥶➡️🔥",
-          "caption": "Chilly Calgary weekends call for a cozy plan: grab the family, hit the neighbourhood and split a fresh cinnamon bun with a hot coffee or cocoa. Our Saturday special comes out of the oven warm and ready to pass around. Bring the whole squad! ☕",
-          "visualIdea": "Family-style shot of a table with a tray of cinnamon buns being pulled apart by several hands, with steaming coffee cups and a cozy winter scarf in frame inside the cafe.",
-          "hashtags": [
-            "#YYCFamilies",
-            "#CalgaryCafe",
-            "#CinnamonBunSaturday",
-            "#YYCWeekend",
-            "#NeighbourhoodBakery"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Friday 6:00-8:00 PM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "D2N0J0tplyo:2c9e195befcc:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Plot twist: the pro is hiding behind the apron 🥐",
-          "caption": "You'd never guess who's been shaping your croissants since 5 AM. Our bakers are the real pros: three days of lamination, zero shortcuts, all made from scratch with Alberta butter. Come taste the difference at Rise & Grind. 🧈",
-          "visualIdea": "Short video of a baker in a plain apron rolling and folding croissant dough, then a slow reveal as they pull a tray of golden croissants from the oven and hold it up to the camera with a grin.",
-          "hashtags": [
-            "#YYCBakery",
-            "#YYCEats",
-            "#CalgaryFoodie",
-            "#Croissants",
-            "#BakedFresh"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Wednesday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Ready, set, bake: 5 AM start, warm buns by 7 🏁",
-          "caption": "Our morning pit crew is fast, focused and covered in flour. Saturday means cinnamon buns, and they go quicker than you'd think! Swing by early and grab yours with a hot latte. ☕🌀",
-          "visualIdea": "Fast-cut video of the morning routine: mixing dough, rolling and slicing cinnamon buns, icing them, and the first customer picking one up at the counter as the doors open at 7:00.",
-          "hashtags": [
-            "#YYC",
-            "#CalgaryBakery",
-            "#CinnamonBuns",
-            "#SaturdayTreat",
-            "#YYCFamilies"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Friday 4:00-6:00 PM"
-        },
-        {
-          "hook": "Can you spot the sourdough? Our loaves are great at blending in 🍞",
-          "caption": "Some things look simple on the outside, but the real work happens underneath. Our sourdough takes time, patience and local Alberta flour for that crackly crust. Stop in, say hi and take a loaf home. Any day-old bread goes to our local food bank. 💛",
-          "visualIdea": "Photo or short reel of a shelf of sourdough loaves with one loaf wearing a tiny paper name tag, followed by a close-up of a baker slicing it to show the airy crumb.",
-          "hashtags": [
-            "#YYCBakery",
-            "#CalgaryLocal",
-            "#Sourdough",
-            "#ShopLocalYYC",
-            "#AlbertaMade"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Sunday 9:00-11:00 AM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     },
     "H6-VW-HNA8M:f936d5f954e1:cfb452524213": {
       "concepts": [
         {
           "hook": "Plot twist: the best seat in the house is the one by the pastry case 🥐",
-          "caption": "Some spots just feel right, and for us it's right next to the croissant tray. Flaky, buttery and baked fresh from scratch every morning with Alberta dairy. Come grab your favourite corner and a pain au chocolat before they're gone! ☕",
-          "visualIdea": "Short clip panning from the front door past the pastry case to a cozy window seat, ending on a croissant and a latte on the table. Use the real shop interior and morning light.",
+          "caption": "Some spots just make sense, and ours is right next to the croissants. Our pain au chocolat comes out of the oven fresh every morning, so grab one while it's still warm. Come say hi, we saved you a spot! ☕",
+          "visualIdea": "Short vertical video of a staff member sliding a tray of fresh croissants into the display case, then a customer's hand picking a pain au chocolat. Finish with a shot of a cozy window seat and a latte.",
           "hashtags": [
-            "#YYCBakery",
-            "#CalgaryEats",
-            "#CroissantLove",
-            "#RiseAndGrindYYC"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Tuesday 7:30-9:00 AM"
-        },
-        {
-          "hook": "We designed our shop layout around one rule: you can't miss the cinnamon buns 😏",
-          "caption": "Saturday means cinnamon buns, and we put them right where you can see (and smell) them. Warm, gooey and made from scratch that very morning. Bring the whole family and pick your bun before the tray empties! 🧡",
-          "visualIdea": "Time-lapse of a staff member setting a fresh tray of cinnamon buns on the counter at opening, then a family walking in and pointing at them. Film at the real counter.",
-          "hashtags": [
-            "#YYCFamilyFun",
-            "#CinnamonBuns",
             "#CalgaryBakery",
-            "#SaturdaySpecial",
-            "#YYCFoodie"
+            "#YYCEats",
+            "#CroissantLove",
+            "#FreshBaked"
           ],
           "platform": "TikTok",
-          "postingWindow": "Friday 4:00-6:00 PM"
+          "postingWindow": "Wednesday 7:00-9:00 AM"
         },
         {
-          "hook": "Every door leads somewhere good. Ours leads to sourdough 🍞",
-          "caption": "Step through our door and the first thing you'll notice is the smell of fresh sourdough. Baked every morning with local Alberta flour, and any day-old loaves go to a local food bank so nothing goes to waste. Come say hi, neighbour! 👋",
-          "visualIdea": "Film from just inside the front door, opening it to reveal shelves of sourdough loaves, then a close-up of a baker slicing a loaf to show the crumb.",
+          "hook": "Tiny changes, big wins: add a cinnamon bun to your Saturday 🙌",
+          "caption": "Small tweaks make a big difference, like swapping your usual Saturday plans for a warm cinnamon bun. They're only here on Saturdays, baked from scratch with Alberta flour and dairy. Bring the family, we'll bring the gooey goodness. 😋",
+          "visualIdea": "Close-up of a pan of cinnamon buns being pulled from the oven with icing being drizzled on top. Cut to a family sharing a bun at a table, with a stretchy, gooey pull shot.",
           "hashtags": [
-            "#YYCSourdough",
-            "#SupportLocalYYC",
-            "#CalgaryCafe",
+            "#YYCFamilies",
+            "#CalgaryBrunch",
+            "#CinnamonBuns",
+            "#SaturdaySpecial",
+            "#SupportLocalYYC"
+          ],
+          "platform": "Instagram",
+          "postingWindow": "Saturday 7:30-9:30 AM"
+        },
+        {
+          "hook": "Where does the day-old bread go? Here's the answer 🍞",
+          "caption": "Nothing goes to waste around here. Our day-old bread gets donated to a local food bank, so every loaf of sourdough you pick up helps feed our neighbours too. Baked fresh, shared kindly. 💛",
+          "visualIdea": "Behind-the-scenes photo series: a baker shaping sourdough at dawn, loaves cooling on racks, then a box of bread packed up for donation with a handwritten label.",
+          "hashtags": [
+            "#CalgaryCommunity",
+            "#YYCLocal",
+            "#SourdoughLove",
             "#LowWasteBaking"
           ],
           "platform": "Facebook",
-          "postingWindow": "Sunday 8:00-10:00 AM"
+          "postingWindow": "Thursday 11:00 AM-1:00 PM"
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "-i3ICvBBzUY:297d2bc21fab:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Plot twist: the croissant was the real star all along 🥐",
-          "caption": "Pets aren't the only ones pulling off sneaky surprises. Every morning we tuck a little something extra into our pain au chocolat: a generous ribbon of chocolate in the middle. Swing by before work and see if you can spot the surprise. 🍫",
-          "visualIdea": "Close-up video of a hand tearing open a fresh pain au chocolat to reveal the chocolate centre, then a quick cut to a tray of just-baked croissants on the counter.",
-          "hashtags": [
-            "#CalgaryBakery",
-            "#YYCEats",
-            "#Croissants",
-            "#PainAuChocolat",
-            "#RiseAndGrindYYC"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Wednesday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Guess who's innocent? Not the cinnamon buns. 😏",
-          "caption": "Saturday cinnamon buns are sneaky: one minute the tray is full, the next minute it's mysteriously empty. We bake them fresh from scratch with local Alberta flour and dairy, so come early and grab yours. Bring the family and make it a weekend tradition. 🧡",
-          "visualIdea": "Short clip of a tray of warm cinnamon buns on the counter, with one bun 'disappearing' between cuts as hands reach in. End on a staff member shrugging playfully with an empty tray.",
-          "hashtags": [
-            "#YYCFamilies",
-            "#CalgaryBakery",
-            "#CinnamonBuns",
-            "#SaturdayTreat",
-            "#YYCFoodie"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Saturday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Tiny surprises make the best days ✨",
-          "caption": "Funny little moments of mischief and surprise are what make a day better, and we love adding our own. Our custom celebration cakes are made to order, so you can hide a favourite flavour or a fun design inside. Message us to plan your next birthday surprise. 🎂",
-          "visualIdea": "Photograph a custom celebration cake whole, then a slice being cut to reveal the layers inside, with a baker smiling in the background in the shop kitchen.",
-          "hashtags": [
-            "#CalgaryCakes",
-            "#YYCBirthday",
-            "#CustomCakes",
-            "#YYCBakery"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Thursday 12:00-2:00 PM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
-    },
-    "SdPF653IwWI:bcdb62bc3486:cfb452524213": {
-      "concepts": [
-        {
-          "hook": "Plot twist: the best part was the middle all along 🍫",
-          "caption": "Some surprises are worth biting into. Our pain au chocolat is flaky on the outside with a gooey chocolate centre, baked fresh from scratch this morning. Come find the good part with us, we open at 7! 🥐",
-          "visualIdea": "Close-up filmed from above: a hand tears a warm pain au chocolat in half to reveal the chocolate centre, then slowly pulls the halves apart. End on a shot of the tray on the counter with the shop's morning light.",
-          "hashtags": [
-            "#YYCEats",
-            "#CalgaryBakery",
-            "#PainAuChocolat",
-            "#FreshBaked",
-            "#YYCCoffee"
-          ],
-          "platform": "TikTok",
-          "postingWindow": "Wednesday 7:00-9:00 AM"
-        },
-        {
-          "hook": "Everyone has a favourite part. What's yours? 👀",
-          "caption": "Crispy crust, soft middle, or the gooey centre of a Saturday cinnamon bun? We don't judge, we just bake them. Tell us your favourite part in the comments, and swing by this Saturday while the buns are still warm! 😄",
-          "visualIdea": "Photo carousel: a sourdough loaf sliced open (crust vs. crumb), a brownie cut to show the fudgy middle, and a cinnamon bun unrolled in the centre. Add simple text labels like 'Team Crust' and 'Team Middle' on each slide.",
-          "hashtags": [
-            "#CalgaryBakery",
-            "#YYCFoodie",
-            "#SourdoughLove",
-            "#CinnamonBunSaturday",
-            "#YYCLocal"
-          ],
-          "platform": "Instagram",
-          "postingWindow": "Friday 11:00 AM-1:00 PM"
-        },
-        {
-          "hook": "Our weekend snack-time reactions, but make it bakery 🥖",
-          "caption": "Watching families discover the cinnamon bun glaze is the highlight of our Saturday mornings. Pure joy, sticky fingers, zero regrets. Bring the whole crew by for buns and a coffee, made with local Alberta flour and dairy. 💛",
-          "visualIdea": "Film the Saturday cinnamon buns coming out of the oven, then a staff member handing one on a plate to a family at the counter (with their permission), capturing the first happy bite. Keep the camera at eye level for a warm, candid feel.",
-          "hashtags": [
-            "#YYCFamilies",
-            "#CalgaryEats",
-            "#SaturdayTreat",
-            "#SupportLocalYYC",
-            "#CinnamonBuns"
-          ],
-          "platform": "Facebook",
-          "postingWindow": "Saturday 8:00-10:00 AM"
-        }
-      ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     }
   }
 }

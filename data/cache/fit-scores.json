@@ -2,70 +2,70 @@
   "promptVersion": "fit-v1",
   "model": "claude-sonnet-5-5",
   "entries": {
-    "cfb452524213:b7bbd087a1de": {
+    "cfb452524213:bd2f413f170e": {
       "scores": [
         {
-          "trendId": "w_mMrUDZQ7s",
-          "score": 8,
-          "reason": "Plumbing tutorial has no sensible link to bakery products or audience."
+          "trendId": "gD4a9SEBx-8",
+          "score": 12,
+          "reason": "Home woodworking; only a weak storage-for-baked-goods link, feels forced."
         },
         {
-          "trendId": "Wb8Tq_HD4E8",
-          "score": 40,
-          "reason": "Superhero 'Doomsday' trailer; could do hero-themed cake or 'cinnamon bun hero' pun."
+          "trendId": "jxnAwaMCWU0",
+          "score": 82,
+          "reason": "Cake prank fits custom cakes; playful 'is it cake?' post works."
         },
         {
-          "trendId": "CV0mkRyaVtg",
-          "score": 35,
-          "reason": "Office drama; could tie to coffee-before-work crowd, but loosely."
-        },
-        {
-          "trendId": "EetbXDtNS0g",
+          "trendId": "ssBdKsBQKn4",
           "score": 55,
-          "reason": "Cozy sanctuary vibe fits cafe as warm study spot with pastries."
+          "reason": "Cozy reading vlogmas suits a study-spot cafe with coffee and pastries."
+        },
+        {
+          "trendId": "3mv8whJtrX8",
+          "score": 8,
+          "reason": "Punjabi song with no clear bakery link."
         },
         {
           "trendId": "mXpvbLDEVgQ",
-          "score": 22,
-          "reason": "Punjabi song titled Luxury; could pitch 'luxury' croissants but forced."
+          "score": 18,
+          "reason": "'Luxury' song title only loosely links to treating yourself with pastries."
         },
         {
-          "trendId": "sxqm5f7SVYY",
-          "score": 8,
-          "reason": "Song title references a luxury brand; no natural bakery tie-in."
+          "trendId": "2pIRdpQhvpU",
+          "score": 15,
+          "reason": "Bollywood song; 'Daddy Cool' pun is a stretch for a bakery."
         },
         {
           "trendId": "2ZPKLP80Wxk",
-          "score": 15,
-          "reason": "Punjabi music video with no clear link to bakery offerings."
+          "score": 10,
+          "reason": "Punjabi music video with no natural bakery tie-in."
         },
         {
-          "trendId": "WAncuIORqxA",
-          "score": 55,
-          "reason": "Calgary hockey fans: game-day treats or early bird worm pun."
+          "trendId": "W-iuDfdbEiQ",
+          "score": 45,
+          "reason": "Calgary hockey fandom: game-day treats, but the clip's content is a stretch."
         },
         {
           "trendId": "D2N0J0tplyo",
-          "score": 20,
-          "reason": "Racing prank is a stretch; maybe 'fast' espresso pun."
+          "score": 15,
+          "reason": "F1 karting prank; a 'secret identity baker' angle is forced."
+        },
+        {
+          "trendId": "B31Nc1slZjk",
+          "score": 28,
+          "reason": "Mistaken-animal gag could become 'is it a croissant?' but is a stretch."
+        },
+        {
+          "trendId": "YPM7CA_mt0M",
+          "score": 25,
+          "reason": "Pet mischief incident; weak link to a bakery's playful tone."
         },
         {
           "trendId": "H6-VW-HNA8M",
-          "score": 18,
-          "reason": "Dog door design has little tie to bakery; maybe pet-friendly patio."
-        },
-        {
-          "trendId": "-i3ICvBBzUY",
-          "score": 30,
-          "reason": "Pet prank video; a playful pets-and-pastries post feels stretched."
-        },
-        {
-          "trendId": "SdPF653IwWI",
-          "score": 62,
-          "reason": "Cat loves red watermelon; pun on fruit galette being the good part."
+          "score": 22,
+          "reason": "Dog door humour; maybe a dog-friendly patio post, but forced."
         }
       ],
-      "createdAt": "2026-11-28T00:39:16.444Z"
+      "createdAt": "2026-12-03T02:25:15.923Z"
     }
   }
 }
