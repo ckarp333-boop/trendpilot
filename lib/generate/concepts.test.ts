@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { loadConceptCache } from "./cache";
+import { scheduleWarnings, suggestedDate } from "../client/dates";
 import { LlmError, type StructuredCaller } from "../llm/client";
 import { DEMO_PROFILE } from "../profile/schema";
 import { trend } from "../safety/test-helpers";
@@ -158,10 +159,16 @@ describe("generateConcepts", () => {
     expect(err.userMessage).toMatch(/Fresh AI results aren't available/);
   });
 
-  it("keeps the cached Saturday cinnamon-bun concept scheduled for Saturday", () => {
-    const cinnamonBun = Object.values(loadConceptCache().entries)
-      .flatMap((entry) => entry.concepts)
-      .find((c) => c.caption.includes("Saturday cinnamon buns are back"));
-    expect(cinnamonBun?.postingWindow).toMatch(/^Saturday\b/);
+  it("schedules every cached concept on a day its posting window and caption agree with", () => {
+    // Data-independent: holds for whatever snapshot the cache was built from.
+    const concepts = Object.values(loadConceptCache().entries).flatMap((entry) => entry.concepts);
+    expect(concepts.length).toBeGreaterThan(0);
+    for (const c of concepts) {
+      const date = suggestedDate(c.postingWindow);
+      const dayMismatch = scheduleWarnings(c.postingWindow, date, c.caption).filter((w) =>
+        w.includes("but the selected date is"),
+      );
+      expect(dayMismatch, `${c.postingWindow} | ${c.caption}`).toEqual([]);
+    }
   });
 });
